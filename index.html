@@ -10,40 +10,36 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-top: #16181e;
       --bg-bot: #090a0d;
-      --lamp: rgba(148, 163, 184, 0.08);
-      --panel: rgba(20, 22, 28, 0.92);
-      --panel-hover: #242834;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --scrim: rgba(9, 10, 14, 0.72);
+      --panel: rgba(14, 16, 22, 0.86);
+      --panel-hover: rgba(34, 38, 50, 0.95);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --text: #f1f5f9;
-      --muted: #7c8598;
+      --muted: #94a3b8;
       --accent: #dc2626;
-      --accent-soft: rgba(220, 38, 38, 0.18);
+      --accent-soft: rgba(220, 38, 38, 0.24);
       --accent-text: #fca5a5;
-      --board-bg: #07080b;
-      --stripe: rgba(241, 245, 249, 0.85);
+      --board-bg: rgba(7, 8, 12, 0.86);
     }
 
     body.theme-vhs {
-      --bg-top: #0d1630;
       --bg-bot: #050812;
-      --lamp: rgba(59, 130, 246, 0.12);
-      --panel: rgba(12, 19, 40, 0.92);
-      --panel-hover: #19264d;
-      --border: rgba(96, 165, 250, 0.18);
-      --border-strong: rgba(96, 165, 250, 0.3);
+      --scrim: rgba(6, 12, 30, 0.76);
+      --panel: rgba(10, 17, 38, 0.88);
+      --panel-hover: rgba(25, 38, 77, 0.95);
+      --border: rgba(96, 165, 250, 0.24);
+      --border-strong: rgba(96, 165, 250, 0.38);
       --text: #e2ebff;
-      --muted: #758dc0;
+      --muted: #8ea5d4;
       --accent: #ef4444;
-      --accent-soft: rgba(239, 68, 68, 0.22);
+      --accent-soft: rgba(239, 68, 68, 0.26);
       --accent-text: #fecaca;
-      --board-bg: #04060f;
-      --stripe: rgba(219, 234, 254, 0.85);
+      --board-bg: rgba(4, 7, 18, 0.88);
     }
 
-    html, body, div, button, canvas, span, h2, p, svg {
+    html, body, div, button, canvas, span, h2, p, svg, img {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -62,6 +58,33 @@
       touch-action: none;
     }
 
+    /* Пиксельный фон зимнего двора */
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      background-image: url('bg.png');
+      background-size: cover;
+      background-position: center;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .bg-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at top center, rgba(148, 163, 184, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, var(--scrim) 0%, rgba(7, 8, 12, 0.88) 100%);
+    }
+
     /* Снег ПОВЕРХ всего интерфейса */
     #snowCanvas {
       position: fixed;
@@ -73,7 +96,7 @@
       z-index: 40;
     }
 
-    /* Киношный VHS-фильтр и виньетка */
+    /* Киношный VHS-фильтр */
     .crt-overlay {
       position: fixed;
       top: 0;
@@ -85,12 +108,12 @@
       background:
         repeating-linear-gradient(
           0deg,
-          rgba(0, 0, 0, 0.12) 0px,
-          rgba(0, 0, 0, 0.12) 1px,
+          rgba(0, 0, 0, 0.11) 0px,
+          rgba(0, 0, 0, 0.11) 1px,
           transparent 1px,
           transparent 3px
         ),
-        radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+        radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.58) 100%);
     }
 
     .app {
@@ -104,11 +127,8 @@
       flex-direction: column;
       max-width: 440px;
       margin: 0 auto;
-      padding: 10px 10px 10px;
+      padding: 8px 10px 10px;
       gap: 7px;
-      background:
-        radial-gradient(ellipse at top center, var(--lamp) 0%, transparent 55%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
     }
 
     #errBox {
@@ -125,7 +145,7 @@
     /* Верхняя панель статистики */
     .hud {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: stretch;
       flex-shrink: 0;
     }
@@ -134,7 +154,7 @@
       flex: 1;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 5px 4px;
+      padding: 4px 4px;
       text-align: center;
       min-width: 0;
     }
@@ -151,13 +171,13 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 14px;
       font-weight: 800;
-      margin-top: 2px;
+      margin-top: 1px;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
     .icon-btn {
-      width: 36px;
+      width: 35px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
@@ -166,7 +186,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn svg {
@@ -181,7 +200,6 @@
 
     .icon-btn:active {
       background: var(--panel-hover);
-      border-color: var(--border-strong);
       transform: translateY(1px);
     }
 
@@ -202,7 +220,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .rank-top span:first-child {
@@ -218,7 +236,7 @@
     .obshak-track {
       width: 100%;
       height: 5px;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
@@ -236,7 +254,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       overflow: hidden;
     }
 
@@ -248,7 +266,7 @@
       border: 1.5px solid var(--border-strong);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.8),
-        inset 0 0 24px rgba(0, 0, 0, 0.9);
+        inset 0 0 24px rgba(0, 0, 0, 0.85);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -312,7 +330,7 @@
       transition: none;
     }
 
-    /* Минималистичный VHS-таймер сверху поля */
+    /* VHS-таймер сверху поля */
     .vhs-hud {
       position: absolute;
       top: 6px;
@@ -367,30 +385,84 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
     }
 
-    /* Правая колонка — карточка-бирка персонажа */
+    /* Правая колонка: Вова Адидас + Следующая фигура */
     .side-col {
-      width: 84px;
+      width: 92px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       flex-shrink: 0;
     }
 
+    /* Карточка Вовы Адидаса */
+    .vova-card {
+      background: var(--panel);
+      border: 1.5px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vova-card.mood-hype {
+      border-color: #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+
+    .vova-card.mood-stress {
+      border-color: #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+    }
+
+    .vova-frame {
+      width: 100%;
+      height: 88px;
+      background: #0b0c10;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #vovaImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .vova-speech {
+      background: rgba(0, 0, 0, 0.65);
+      border-top: 1px solid var(--border);
+      padding: 5px 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.25;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Карточка следующей фигуры */
     .next-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
-      padding: 8px 4px 0;
+      padding: 6px 4px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       transition: border-top-color 0.2s ease;
     }
 
     .next-card canvas {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       display: block;
     }
 
@@ -398,62 +470,27 @@
       width: 100%;
       background: rgba(255, 255, 255, 0.04);
       border-top: 1px solid var(--border);
-      padding: 5px 4px;
+      padding: 4px 4px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text);
       text-align: center;
-    }
-
-    /* Деликатный акцент 3 полосок олимпийки */
-    .olymp-badge {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 8px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .three-stripes {
-      display: flex;
-      gap: 3px;
-      height: 16px;
-    }
-
-    .three-stripes i {
-      display: block;
-      width: 2.5px;
-      height: 100%;
-      background: var(--stripe);
-    }
-
-    .badge-sub {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
     }
 
     /* Оверлей старта / паузы / конца */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 8, 11, 0.92);
+      background: rgba(7, 8, 12, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       z-index: 10;
     }
 
@@ -463,7 +500,7 @@
 
     .overlay h2 {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -477,13 +514,13 @@
       color: var(--muted);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .btn-primary {
       width: 100%;
-      max-width: 176px;
-      padding: 11px 14px;
+      max-width: 170px;
+      padding: 10px 14px;
       border: 1px solid #ef4444;
       background: var(--accent);
       color: #ffffff;
@@ -497,8 +534,8 @@
 
     .btn-secondary {
       width: 100%;
-      max-width: 176px;
-      padding: 9px 14px;
+      max-width: 170px;
+      padding: 8px 14px;
       border: 1px solid var(--border-strong);
       background: var(--panel);
       color: var(--text);
@@ -528,9 +565,9 @@
 
     .ctrl-btn {
       flex: 1;
-      height: 48px;
+      height: 46px;
       border: 1px solid var(--border);
-      border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.75);
       background: var(--panel);
       color: var(--text);
       cursor: pointer;
@@ -563,6 +600,8 @@
 </head>
 <body>
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+  <div class="bg-layer"></div>
+  <div class="bg-scrim"></div>
   <canvas id="snowCanvas"></canvas>
   <div class="crt-overlay"></div>
 
@@ -583,7 +622,7 @@
         <div class="stat-value" id="lines">0</div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Сменить тему">
-        <svg id="themeIcon" viewBox="0 0 24 24">
+        <svg viewBox="0 0 24 24">
           <rect x="2" y="5" width="20" height="14"></rect>
           <circle cx="8" cy="12" r="2"></circle>
           <circle cx="16" cy="12" r="2"></circle>
@@ -634,14 +673,17 @@
       </div>
 
       <div class="side-col">
+        <div class="vova-card" id="vovaCard">
+          <div class="vova-frame">
+            <img id="vovaImg" src="vova_idle.png" alt="Вова Адидас" />
+          </div>
+          <div class="vova-speech" id="vovaSpeech">Ну давай, показывай</div>
+        </div>
+
         <div class="next-card" id="nextCard">
           <span class="stat-label">Дальше</span>
           <canvas id="nextCanvas" width="120" height="120"></canvas>
           <div class="char-tag" id="nextChar">—</div>
-        </div>
-        <div class="olymp-badge">
-          <div class="three-stripes"><i></i><i></i><i></i></div>
-          <div class="badge-sub">УНИВЕРСАМ<br>1989</div>
         </div>
       </div>
     </div>
@@ -698,6 +740,44 @@
       success: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} },
       error: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); } catch (e) {} }
     };
+
+    // Предзагрузка всех эмоций Вовы Адидаса
+    var VOVA_SPRITES = {
+      idle: 'vova_idle.png',
+      hype: 'vova_hype.png',
+      stress: 'vova_stress.png',
+      lose: 'vova_lose.png'
+    };
+
+    Object.keys(VOVA_SPRITES).forEach(function (k) {
+      var im = new Image();
+      im.src = VOVA_SPRITES[k];
+    });
+
+    var vovaImg = document.getElementById('vovaImg');
+    var vovaCard = document.getElementById('vovaCard');
+    var vovaSpeech = document.getElementById('vovaSpeech');
+    var vovaHypeTimer = null;
+    var isDanger = false;
+
+    function setVovaMood(mood, speechText) {
+      vovaImg.src = VOVA_SPRITES[mood] || VOVA_SPRITES.idle;
+      vovaCard.classList.remove('mood-hype', 'mood-stress');
+      if (mood === 'hype') vovaCard.classList.add('mood-hype');
+      else if (mood === 'stress' || mood === 'lose') vovaCard.classList.add('mood-stress');
+      if (speechText) vovaSpeech.textContent = speechText;
+    }
+
+    function triggerVovaHype(text) {
+      clearTimeout(vovaHypeTimer);
+      setVovaMood('hype', text || 'Красава, ровно!');
+      vovaHypeTimer = setTimeout(function () {
+        if (state === 'playing') {
+          if (isDanger) setVovaMood('stress', 'Ща отшьют, соберись!');
+          else setVovaMood('idle', 'Держи строй');
+        }
+      }, 1500);
+    }
 
     var soundEnabled = true;
     var bgMusic = document.getElementById('bgMusic');
@@ -778,7 +858,7 @@
     function resizeBoard() {
       initSnow();
       var availH = stageEl.clientHeight - 4;
-      var availW = stageEl.clientWidth - 98;
+      var availW = stageEl.clientWidth - 104;
       if (availH < 120 || availW < 80) return;
 
       var boardH = availH;
@@ -796,7 +876,6 @@
     setTimeout(resizeBoard, 50);
     setTimeout(resizeBoard, 250);
 
-    // Максимально различимая, контрастная палитра
     var CHAR_NAMES = {
       I: 'Адидас',
       O: 'Зима',
@@ -808,13 +887,13 @@
     };
 
     var COLORS = {
-      I: '#38bdf8', // ледяной циан
-      O: '#facc15', // яркое золото
-      T: '#a855f7', // насыщенный аметист
-      S: '#22c55e', // сочный изумруд
-      Z: '#ef4444', // киношный алый
-      J: '#3b82f6', // глубокий кобальт
-      L: '#f97316'  // яркий мандарин
+      I: '#38bdf8',
+      O: '#facc15',
+      T: '#a855f7',
+      S: '#22c55e',
+      Z: '#ef4444',
+      J: '#3b82f6',
+      L: '#f97316'
     };
 
     var SHAPES = {
@@ -835,6 +914,13 @@
       3: ['Адидас одобряет!', 'Турбо и Зима в деле!', 'Мощно!'],
       4: ['КОЩЕЙ В ШОКЕ!', 'УНИВЕРСАМ СИЛА!']
     };
+
+    var VOVA_HYPE_LINES = [
+      'Красава, ровно!',
+      'Наш человек!',
+      'Универсам сила!',
+      'Вот это по-пацански!'
+    ];
 
     var GAMEOVER_QUOTES = [
       'За базар надо отвечать.',
@@ -857,7 +943,6 @@
     var flashRows = [];
     var calloutTimer = null;
 
-    // Частицы при сгорании линий и шлейфы Hard Drop
     var particles = [];
     var dropTrails = [];
 
@@ -940,7 +1025,7 @@
       }
     }
 
-    function updateFrost() {
+    function updateFrostAndMood() {
       var highestRow = ROWS;
       for (var y = 0; y < ROWS; y++) {
         for (var x = 0; x < COLS; x++) {
@@ -951,11 +1036,21 @@
         }
         if (highestRow < ROWS) break;
       }
-      if (highestRow <= 10) {
-        var intensity = Math.min(1, (11 - highestRow) / 8);
+
+      var wasDanger = isDanger;
+      if (highestRow <= 8) {
+        isDanger = true;
+        var intensity = Math.min(1, (10 - highestRow) / 7);
         frostOverlay.style.opacity = intensity.toFixed(2);
+        if (!wasDanger && state === 'playing') {
+          setVovaMood('stress', 'Ща отшьют, соберись!');
+        }
       } else {
+        isDanger = false;
         frostOverlay.style.opacity = '0';
+        if (wasDanger && state === 'playing') {
+          setVovaMood('idle', 'Фух, вывез');
+        }
       }
     }
 
@@ -1079,7 +1174,6 @@
         dropped++;
       }
 
-      // Шлейф при резком сбросе
       if (dropped > 1) {
         var minX = COLS, maxX = -1;
         for (var y = 0; y < current.matrix.length; y++) {
@@ -1146,6 +1240,7 @@
         triggerImpact(fullRows.length >= 3);
         var qList = LINE_QUOTES[Math.min(fullRows.length, 4)];
         showCallout(qList[Math.floor(Math.random() * qList.length)]);
+        triggerVovaHype(VOVA_HYPE_LINES[Math.floor(Math.random() * VOVA_HYPE_LINES.length)]);
 
         var pts = [0, 100, 300, 500, 800];
         score += pts[fullRows.length] * level;
@@ -1162,11 +1257,11 @@
             grid.unshift(empty);
           }
           flashRows = [];
-          updateFrost();
+          updateFrostAndMood();
           spawnNext();
         }, 120);
       } else {
-        updateFrost();
+        updateFrostAndMood();
         spawnNext();
       }
     }
@@ -1201,6 +1296,8 @@
 
     function gameOver() {
       state = 'gameover';
+      clearTimeout(vovaHypeTimer);
+      setVovaMood('lose', 'Всё, приехали...');
       haptic.error();
       triggerImpact(true);
       playTone(110, 0.35, 'sawtooth', 0.08);
@@ -1214,6 +1311,10 @@
 
     function startGame() {
       resizeBoard();
+      clearTimeout(vovaHypeTimer);
+      isDanger = false;
+      setVovaMood('idle', 'Погнали, не подведи');
+
       grid = createGrid();
       bag = [];
       flashRows = [];
@@ -1247,6 +1348,7 @@
         state = 'paused';
         setPauseIcon(true);
         if (bgMusic) bgMusic.pause();
+        setVovaMood('idle', 'Перекур, ждём');
         overlayTitle.textContent = 'ПЕРЕКУР';
         overlayText.textContent = 'Марат, не тормози';
         startBtn.textContent = 'Дальше';
@@ -1256,6 +1358,7 @@
         state = 'playing';
         setPauseIcon(false);
         if (soundEnabled && bgMusic) bgMusic.play().catch(function () {});
+        setVovaMood(isDanger ? 'stress' : 'idle', isDanger ? 'Опасно, давай!' : 'Держи строй');
         overlay.classList.add('hidden');
         lastTime = performance.now();
       }
@@ -1283,7 +1386,6 @@
       return Math.max(95, 950 * Math.pow(0.86, level - 1));
     }
 
-    // Строгий квадратный блок с фактурой вязки
     function drawCell(context, x, y, size, color, alpha, isGhost) {
       var gap = 1;
       var rx = x * size + gap;
@@ -1301,7 +1403,6 @@
         context.fillStyle = color;
         context.fillRect(rx, ry, s, s);
 
-        // Тонкая диагональная фактура
         context.strokeStyle = 'rgba(0, 0, 0, 0.14)';
         context.lineWidth = 1;
         context.beginPath();
@@ -1313,7 +1414,6 @@
         context.lineTo(rx + s - 3, ry + Math.floor(s / 2));
         context.stroke();
 
-        // Жёсткие рельефные грани
         context.fillStyle = 'rgba(255, 255, 255, 0.28)';
         context.fillRect(rx, ry, s, 3);
         context.fillRect(rx, ry, 3, s);
@@ -1348,19 +1448,17 @@
     function drawBoard() {
       ctx.clearRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
 
-      // Мягкий отсвет от активной фигуры на поле
       if (current && state === 'playing') {
         var cx = (current.x + current.matrix[0].length / 2) * BLOCK;
         var cy = (current.y + current.matrix.length / 2) * BLOCK;
         var grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 120);
-        grad.addColorStop(0, COLORS[current.type] + '22');
+        grad.addColorStop(0, COLORS[current.type] + '24');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
       }
 
-      // Чистая сетка
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
       ctx.lineWidth = 1;
       for (var x = 1; x < COLS; x++) {
         ctx.beginPath();
@@ -1375,20 +1473,18 @@
         ctx.stroke();
       }
 
-      // Шлейфы от Hard Drop
       for (var t = 0; t < dropTrails.length; t++) {
         var tr = dropTrails[t];
         var tGrad = ctx.createLinearGradient(0, tr.y, 0, tr.y + tr.h);
         tGrad.addColorStop(0, 'transparent');
         tGrad.addColorStop(1, tr.color);
         ctx.save();
-        ctx.globalAlpha = tr.life * 0.25;
+        ctx.globalAlpha = tr.life * 0.26;
         ctx.fillStyle = tGrad;
         ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
         ctx.restore();
       }
 
-      // Уложенные блоки
       for (var r = 0; r < ROWS; r++) {
         var isFlashing = flashRows.indexOf(r) !== -1;
         for (var c = 0; c < COLS; c++) {
@@ -1398,7 +1494,6 @@
         }
       }
 
-      // Активная фигура и её тень
       if (current && flashRows.length === 0) {
         var ghostY = current.y;
         while (!collides(current, 0, ghostY - current.y + 1)) {
@@ -1422,7 +1517,6 @@
         }
       }
 
-      // Искры при сгорании рядов
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         ctx.save();

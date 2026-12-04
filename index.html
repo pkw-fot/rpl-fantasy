@@ -519,4 +519,1061 @@
       display: none !important;
     }
 
-    /* Нижняя
+    /* Нижняя панель управления */
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ctrl-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .ctrl-btn.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ctrl-btn:active {
+      background: var(--panel-hover);
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+  <canvas id="snowCanvas"></canvas>
+  <div class="crt-overlay"></div>
+
+  <div class="app">
+    <div id="errBox"></div>
+
+    <div class="hud">
+      <div class="stat-card">
+        <div class="stat-label">Общак</div>
+        <div class="stat-value" id="score">0 ₽</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Уровень</div>
+        <div class="stat-value" id="level">1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ряды</div>
+        <div class="stat-value" id="lines">0</div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Сменить тему">
+        <svg id="themeIcon" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14"></rect>
+          <circle cx="8" cy="12" r="2"></circle>
+          <circle cx="16" cy="12" r="2"></circle>
+          <line x1="8" y1="14" x2="16" y2="14"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="soundBtn" title="Звук">
+        <svg id="soundIcon" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="pauseBtn" title="Перекур">
+        <svg id="pauseIcon" viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+    </div>
+
+    <div class="rank-wrap">
+      <div class="rank-top">
+        <span id="rankText">Статус: Чушпан</span>
+        <span id="obshakLabel">До «Скорлупа»: 0/10</span>
+      </div>
+      <div class="obshak-track">
+        <div class="obshak-fill" id="obshakFill"></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="board-wrap" id="touchArea">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div class="frost-overlay" id="frostOverlay"></div>
+        <div class="flash-overlay" id="flashOverlay"></div>
+        <div class="vhs-hud">
+          <span><i class="rec-dot"></i>REC 1989</span>
+          <span id="vhsTimer">00:00</span>
+        </div>
+        <div class="callout" id="callout">Слово пацана!</div>
+        <div class="overlay" id="overlay">
+          <h2 id="overlayTitle">СЛОВО ПАЦАНА</h2>
+          <p id="overlayText">Выбирай: остаться чушпаном<br>или пришиться к улице.</p>
+          <button class="btn-primary" id="startBtn">Пришиться</button>
+          <button class="btn-secondary hidden" id="sendBtn">Скинуть рекорд</button>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="next-card" id="nextCard">
+          <span class="stat-label">Дальше</span>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+          <div class="char-tag" id="nextChar">—</div>
+        </div>
+        <div class="olymp-badge">
+          <div class="three-stripes"><i></i><i></i><i></i></div>
+          <div class="badge-sub">УНИВЕРСАМ<br>1989</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" data-action="left" title="Влево">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="ctrl-btn" data-action="down" title="Вниз">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <button class="ctrl-btn accent" data-action="rotate" title="Повернуть">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </button>
+      <button class="ctrl-btn" data-action="right" title="Вправо">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <button class="ctrl-btn accent" data-action="drop" title="Сбросить">
+        <svg viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="16"></line>
+          <polyline points="7 11 12 16 17 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    window.onerror = function (msg, url, line) {
+      var box = document.getElementById('errBox');
+      if (box) {
+        box.style.display = 'block';
+        box.textContent = 'Ошибка: ' + msg + ' (строка ' + line + ')';
+      }
+    };
+
+    var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    try {
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor('#090a0d');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#090a0d');
+      }
+    } catch (e) {}
+
+    var haptic = {
+      light: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch (e) {} },
+      medium: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); } catch (e) {} },
+      heavy: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy'); } catch (e) {} },
+      success: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} },
+      error: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); } catch (e) {} }
+    };
+
+    var soundEnabled = true;
+    var bgMusic = document.getElementById('bgMusic');
+    if (bgMusic) bgMusic.volume = 0.35;
+
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    var audioCtx = null;
+
+    function playTone(freq, duration, type, gainVal) {
+      if (!soundEnabled || !AudioCtx) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal || 0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.06));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (duration || 0.06));
+      } catch (e) {}
+    }
+
+    // 2-слойный пиксельный снегопад (параллакс) поверх всего интерфейса
+    var snowCanvas = document.getElementById('snowCanvas');
+    var snowCtx = snowCanvas.getContext('2d');
+    var flakes = [];
+
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = [];
+      for (var i = 0; i < 55; i++) {
+        var isNear = i < 18;
+        flakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          s: isNear ? 3 : 2,
+          vy: isNear ? (0.9 + Math.random() * 0.7) : (0.35 + Math.random() * 0.4),
+          vx: isNear ? (-0.45 - Math.random() * 0.3) : (-0.15 - Math.random() * 0.15),
+          a: isNear ? (0.45 + Math.random() * 0.35) : (0.16 + Math.random() * 0.2)
+        });
+      }
+    }
+
+    function updateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > snowCanvas.height) {
+          f.y = -4;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x < -4) f.x = snowCanvas.width + 2;
+        if (f.x > snowCanvas.width + 4) f.x = -2;
+        snowCtx.fillStyle = 'rgba(226, 232, 240, ' + f.a + ')';
+        snowCtx.fillRect(Math.floor(f.x), Math.floor(f.y), f.s, f.s);
+      }
+    }
+
+    // Игровое поле
+    var COLS = 10;
+    var ROWS = 20;
+    var BLOCK = 30;
+
+    var stageEl = document.getElementById('stage');
+    var boardWrap = document.getElementById('touchArea');
+    var boardCanvas = document.getElementById('board');
+    var ctx = boardCanvas.getContext('2d');
+    var nextCanvas = document.getElementById('nextCanvas');
+    var nextCtx = nextCanvas.getContext('2d');
+
+    function resizeBoard() {
+      initSnow();
+      var availH = stageEl.clientHeight - 4;
+      var availW = stageEl.clientWidth - 98;
+      if (availH < 120 || availW < 80) return;
+
+      var boardH = availH;
+      var boardW = boardH / 2;
+      if (boardW > availW) {
+        boardW = availW;
+        boardH = boardW * 2;
+      }
+
+      boardWrap.style.width = Math.floor(boardW) + 'px';
+      boardWrap.style.height = Math.floor(boardH) + 'px';
+    }
+
+    window.addEventListener('resize', resizeBoard);
+    setTimeout(resizeBoard, 50);
+    setTimeout(resizeBoard, 250);
+
+    // Максимально различимая, контрастная палитра
+    var CHAR_NAMES = {
+      I: 'Адидас',
+      O: 'Зима',
+      T: 'Марат',
+      S: 'Пальто',
+      Z: 'Кощей',
+      J: 'Турбо',
+      L: 'Ералаш'
+    };
+
+    var COLORS = {
+      I: '#38bdf8', // ледяной циан
+      O: '#facc15', // яркое золото
+      T: '#a855f7', // насыщенный аметист
+      S: '#22c55e', // сочный изумруд
+      Z: '#ef4444', // киношный алый
+      J: '#3b82f6', // глубокий кобальт
+      L: '#f97316'  // яркий мандарин
+    };
+
+    var SHAPES = {
+      I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+      O: [[1,1],[1,1]],
+      T: [[0,1,0],[1,1,1],[0,0,0]],
+      S: [[0,1,1],[1,1,0],[0,0,0]],
+      Z: [[1,1,0],[0,1,1],[0,0,0]],
+      J: [[1,0,0],[1,1,1],[0,0,0]],
+      L: [[0,0,1],[1,1,1],[0,0,0]]
+    };
+
+    var RANKS = ['Чушпан', 'Скорлупа', 'Пришитый', 'Старший', 'Авторитет', 'Смотрящий'];
+
+    var LINE_QUOTES = {
+      1: ['Слово пацана!', 'За улицу!', 'Нормально, Пальто!'],
+      2: ['Пацаны не извиняются!', 'Красава, Марат!', 'Отвечаю!'],
+      3: ['Адидас одобряет!', 'Турбо и Зима в деле!', 'Мощно!'],
+      4: ['КОЩЕЙ В ШОКЕ!', 'УНИВЕРСАМ СИЛА!']
+    };
+
+    var GAMEOVER_QUOTES = [
+      'За базар надо отвечать.',
+      'Адидас так не играет.',
+      'Кощей забрал общак.',
+      'Марат, ну ты даёшь...'
+    ];
+
+    var grid = [];
+    var bag = [];
+    var current = null;
+    var nextType = null;
+    var score = 0;
+    var level = 1;
+    var lines = 0;
+    var state = 'idle';
+    var lastTime = 0;
+    var dropCounter = 0;
+    var playMs = 0;
+    var flashRows = [];
+    var calloutTimer = null;
+
+    // Частицы при сгорании линий и шлейфы Hard Drop
+    var particles = [];
+    var dropTrails = [];
+
+    var scoreEl = document.getElementById('score');
+    var levelEl = document.getElementById('level');
+    var linesEl = document.getElementById('lines');
+    var rankText = document.getElementById('rankText');
+    var obshakLabel = document.getElementById('obshakLabel');
+    var obshakFill = document.getElementById('obshakFill');
+    var nextCharEl = document.getElementById('nextChar');
+    var nextCard = document.getElementById('nextCard');
+    var calloutEl = document.getElementById('callout');
+    var frostOverlay = document.getElementById('frostOverlay');
+    var flashOverlay = document.getElementById('flashOverlay');
+    var vhsTimerEl = document.getElementById('vhsTimer');
+    var overlay = document.getElementById('overlay');
+    var overlayTitle = document.getElementById('overlayTitle');
+    var overlayText = document.getElementById('overlayText');
+    var startBtn = document.getElementById('startBtn');
+    var sendBtn = document.getElementById('sendBtn');
+    var pauseBtn = document.getElementById('pauseBtn');
+    var pauseIcon = document.getElementById('pauseIcon');
+    var soundBtn = document.getElementById('soundBtn');
+    var soundIcon = document.getElementById('soundIcon');
+    var themeBtn = document.getElementById('themeBtn');
+
+    function showCallout(text) {
+      calloutEl.textContent = text;
+      calloutEl.style.display = 'block';
+      clearTimeout(calloutTimer);
+      calloutTimer = setTimeout(function () {
+        calloutEl.style.display = 'none';
+      }, 950);
+    }
+
+    function triggerImpact(isBig) {
+      boardWrap.classList.remove('shake-sm', 'shake-lg');
+      void boardWrap.offsetWidth;
+      boardWrap.classList.add(isBig ? 'shake-lg' : 'shake-sm');
+
+      if (isBig) {
+        flashOverlay.classList.add('active');
+        setTimeout(function () {
+          flashOverlay.classList.remove('active');
+        }, 85);
+      }
+    }
+
+    function spawnRowParticles(rowIdx) {
+      for (var c = 0; c < COLS; c++) {
+        var cellType = grid[rowIdx] && grid[rowIdx][c];
+        var col = cellType ? COLORS[cellType] : '#ffffff';
+        for (var k = 0; k < 4; k++) {
+          particles.push({
+            x: c * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 16,
+            y: rowIdx * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 12,
+            vx: (Math.random() - 0.5) * 5.5,
+            vy: -1.5 - Math.random() * 4.5,
+            size: 3 + Math.floor(Math.random() * 4),
+            color: col,
+            life: 1
+          });
+        }
+      }
+    }
+
+    function updateEffects(dt) {
+      var step = dt / 16.6;
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx * step;
+        p.y += p.vy * step;
+        p.vy += 0.22 * step;
+        p.life -= 0.032 * step;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      for (var j = dropTrails.length - 1; j >= 0; j--) {
+        dropTrails[j].life -= 0.08 * step;
+        if (dropTrails[j].life <= 0) dropTrails.splice(j, 1);
+      }
+    }
+
+    function updateFrost() {
+      var highestRow = ROWS;
+      for (var y = 0; y < ROWS; y++) {
+        for (var x = 0; x < COLS; x++) {
+          if (grid[y] && grid[y][x]) {
+            highestRow = y;
+            break;
+          }
+        }
+        if (highestRow < ROWS) break;
+      }
+      if (highestRow <= 10) {
+        var intensity = Math.min(1, (11 - highestRow) / 8);
+        frostOverlay.style.opacity = intensity.toFixed(2);
+      } else {
+        frostOverlay.style.opacity = '0';
+      }
+    }
+
+    function formatTimer(ms) {
+      var sec = Math.floor(ms / 1000);
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function createGrid() {
+      var g = [];
+      for (var y = 0; y < ROWS; y++) {
+        var row = [];
+        for (var x = 0; x < COLS; x++) row.push(null);
+        g.push(row);
+      }
+      return g;
+    }
+
+    function refillBag() {
+      var types = Object.keys(SHAPES);
+      for (var i = types.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = types[i];
+        types[i] = types[j];
+        types[j] = tmp;
+      }
+      bag = bag.concat(types);
+    }
+
+    function getNextType() {
+      if (bag.length < 3) refillBag();
+      return bag.shift();
+    }
+
+    function createPiece(type) {
+      var matrix = SHAPES[type].map(function (r) { return r.slice(); });
+      return {
+        type: type,
+        matrix: matrix,
+        x: Math.floor((COLS - matrix[0].length) / 2),
+        y: 0
+      };
+    }
+
+    function collides(piece, offsetX, offsetY, mat) {
+      offsetX = offsetX || 0;
+      offsetY = offsetY || 0;
+      mat = mat || piece.matrix;
+      for (var y = 0; y < mat.length; y++) {
+        for (var x = 0; x < mat[y].length; x++) {
+          if (!mat[y][x]) continue;
+          var nx = piece.x + x + offsetX;
+          var ny = piece.y + y + offsetY;
+          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+          if (ny >= 0 && grid[ny][nx]) return true;
+        }
+      }
+      return false;
+    }
+
+    function rotateMatrix(mat) {
+      var N = mat.length;
+      var res = [];
+      for (var y = 0; y < N; y++) {
+        var row = [];
+        for (var x = 0; x < N; x++) row.push(0);
+        res.push(row);
+      }
+      for (var y = 0; y < N; y++) {
+        for (var x = 0; x < N; x++) {
+          res[x][N - 1 - y] = mat[y][x];
+        }
+      }
+      return res;
+    }
+
+    function rotatePiece() {
+      if (state !== 'playing' || !current) return;
+      var rotated = rotateMatrix(current.matrix);
+      var kicks = [0, -1, 1, -2, 2];
+      for (var i = 0; i < kicks.length; i++) {
+        if (!collides(current, kicks[i], 0, rotated)) {
+          current.matrix = rotated;
+          current.x += kicks[i];
+          haptic.light();
+          playTone(480, 0.04, 'square', 0.04);
+          return;
+        }
+      }
+    }
+
+    function movePiece(dx) {
+      if (state !== 'playing' || !current) return;
+      if (!collides(current, dx, 0)) {
+        current.x += dx;
+        haptic.light();
+        playTone(260, 0.03, 'square', 0.03);
+      }
+    }
+
+    function softDrop() {
+      if (state !== 'playing' || !current) return;
+      if (!collides(current, 0, 1)) {
+        current.y++;
+        score += 1;
+        dropCounter = 0;
+        updateHUD();
+      } else {
+        lockPiece();
+      }
+    }
+
+    function hardDrop() {
+      if (state !== 'playing' || !current) return;
+      var startY = current.y;
+      var dropped = 0;
+      while (!collides(current, 0, 1)) {
+        current.y++;
+        dropped++;
+      }
+
+      // Шлейф при резком сбросе
+      if (dropped > 1) {
+        var minX = COLS, maxX = -1;
+        for (var y = 0; y < current.matrix.length; y++) {
+          for (var x = 0; x < current.matrix[y].length; x++) {
+            if (current.matrix[y][x]) {
+              if (current.x + x < minX) minX = current.x + x;
+              if (current.x + x > maxX) maxX = current.x + x;
+            }
+          }
+        }
+        if (maxX >= minX) {
+          dropTrails.push({
+            x: minX * BLOCK,
+            y: Math.max(0, startY) * BLOCK,
+            w: (maxX - minX + 1) * BLOCK,
+            h: (current.y - Math.max(0, startY) + 1) * BLOCK,
+            color: COLORS[current.type],
+            life: 1
+          });
+        }
+      }
+
+      score += dropped * 2;
+      haptic.medium();
+      playTone(140, 0.08, 'sawtooth', 0.06);
+      lockPiece();
+      updateHUD();
+    }
+
+    function lockPiece() {
+      if (!current) return;
+      for (var y = 0; y < current.matrix.length; y++) {
+        for (var x = 0; x < current.matrix[y].length; x++) {
+          if (current.matrix[y][x]) {
+            var gy = current.y + y;
+            var gx = current.x + x;
+            if (gy >= 0 && gy < ROWS && gx >= 0 && gx < COLS) {
+              grid[gy][gx] = current.type;
+            }
+          }
+        }
+      }
+
+      var fullRows = [];
+      for (var r = 0; r < ROWS; r++) {
+        var full = true;
+        for (var c = 0; c < COLS; c++) {
+          if (!grid[r][c]) { full = false; break; }
+        }
+        if (full) fullRows.push(r);
+      }
+
+      if (fullRows.length > 0) {
+        flashRows = fullRows;
+        current = null;
+        if (fullRows.length >= 3) haptic.heavy();
+        else haptic.success();
+        playTone(580 + fullRows.length * 90, 0.14, 'square', 0.07);
+
+        for (var f = 0; f < fullRows.length; f++) {
+          spawnRowParticles(fullRows[f]);
+        }
+
+        triggerImpact(fullRows.length >= 3);
+        var qList = LINE_QUOTES[Math.min(fullRows.length, 4)];
+        showCallout(qList[Math.floor(Math.random() * qList.length)]);
+
+        var pts = [0, 100, 300, 500, 800];
+        score += pts[fullRows.length] * level;
+        lines += fullRows.length;
+        level = Math.floor(lines / 10) + 1;
+        updateHUD();
+
+        setTimeout(function () {
+          fullRows.sort(function (a, b) { return a - b; });
+          for (var i = 0; i < fullRows.length; i++) {
+            grid.splice(fullRows[i], 1);
+            var empty = [];
+            for (var k = 0; k < COLS; k++) empty.push(null);
+            grid.unshift(empty);
+          }
+          flashRows = [];
+          updateFrost();
+          spawnNext();
+        }, 120);
+      } else {
+        updateFrost();
+        spawnNext();
+      }
+    }
+
+    function updateNextCard() {
+      drawMini(nextCtx, nextType);
+      nextCharEl.textContent = CHAR_NAMES[nextType];
+      nextCard.style.borderTopColor = COLORS[nextType];
+    }
+
+    function spawnNext() {
+      current = createPiece(nextType);
+      nextType = getNextType();
+      updateNextCard();
+
+      if (collides(current, 0, 0)) {
+        gameOver();
+      }
+    }
+
+    function setPauseIcon(isPaused) {
+      pauseIcon.innerHTML = isPaused
+        ? '<polygon points="6 4 20 12 6 20 6 4"></polygon>'
+        : '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+    }
+
+    function setSoundIcon(isOn) {
+      soundIcon.innerHTML = isOn
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+    }
+
+    function gameOver() {
+      state = 'gameover';
+      haptic.error();
+      triggerImpact(true);
+      playTone(110, 0.35, 'sawtooth', 0.08);
+      var quote = GAMEOVER_QUOTES[Math.floor(Math.random() * GAMEOVER_QUOTES.length)];
+      overlayTitle.textContent = 'ОТШИЛИ';
+      overlayText.innerHTML = quote + '<br><br>Общак: <b>' + score + ' ₽</b> • Уровень: <b>' + level + '</b>';
+      startBtn.textContent = 'Ещё раз';
+      sendBtn.classList.remove('hidden');
+      overlay.classList.remove('hidden');
+    }
+
+    function startGame() {
+      resizeBoard();
+      grid = createGrid();
+      bag = [];
+      flashRows = [];
+      particles = [];
+      dropTrails = [];
+      score = 0;
+      level = 1;
+      lines = 0;
+      playMs = 0;
+      nextType = getNextType();
+      current = createPiece(getNextType());
+      dropCounter = 0;
+      lastTime = performance.now();
+      state = 'playing';
+
+      if (soundEnabled && bgMusic) {
+        bgMusic.play().catch(function () {});
+      }
+
+      frostOverlay.style.opacity = '0';
+      vhsTimerEl.textContent = '00:00';
+      updateHUD();
+      updateNextCard();
+      overlay.classList.add('hidden');
+      sendBtn.classList.add('hidden');
+      setPauseIcon(false);
+    }
+
+    function togglePause() {
+      if (state === 'playing') {
+        state = 'paused';
+        setPauseIcon(true);
+        if (bgMusic) bgMusic.pause();
+        overlayTitle.textContent = 'ПЕРЕКУР';
+        overlayText.textContent = 'Марат, не тормози';
+        startBtn.textContent = 'Дальше';
+        sendBtn.classList.add('hidden');
+        overlay.classList.remove('hidden');
+      } else if (state === 'paused') {
+        state = 'playing';
+        setPauseIcon(false);
+        if (soundEnabled && bgMusic) bgMusic.play().catch(function () {});
+        overlay.classList.add('hidden');
+        lastTime = performance.now();
+      }
+    }
+
+    function updateHUD() {
+      scoreEl.textContent = score + ' ₽';
+      levelEl.textContent = level;
+      linesEl.textContent = lines;
+
+      var rankIdx = Math.min(level - 1, RANKS.length - 1);
+      rankText.textContent = 'Статус: ' + RANKS[rankIdx];
+
+      var progressInLevel = lines % 10;
+      if (rankIdx >= RANKS.length - 1) {
+        obshakLabel.textContent = 'Максимум';
+        obshakFill.style.width = '100%';
+      } else {
+        obshakLabel.textContent = 'До «' + RANKS[rankIdx + 1] + '»: ' + progressInLevel + '/10';
+        obshakFill.style.width = (progressInLevel * 10) + '%';
+      }
+    }
+
+    function getDropInterval() {
+      return Math.max(95, 950 * Math.pow(0.86, level - 1));
+    }
+
+    // Строгий квадратный блок с фактурой вязки
+    function drawCell(context, x, y, size, color, alpha, isGhost) {
+      var gap = 1;
+      var rx = x * size + gap;
+      var ry = y * size + gap;
+      var s = size - gap * 2;
+
+      context.save();
+      context.globalAlpha = alpha !== undefined ? alpha : 1;
+
+      if (isGhost) {
+        context.strokeStyle = color;
+        context.lineWidth = 1.5;
+        context.strokeRect(rx + 1, ry + 1, s - 2, s - 2);
+      } else {
+        context.fillStyle = color;
+        context.fillRect(rx, ry, s, s);
+
+        // Тонкая диагональная фактура
+        context.strokeStyle = 'rgba(0, 0, 0, 0.14)';
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(rx + 3, ry + s - 3);
+        context.lineTo(rx + s - 3, ry + 3);
+        context.moveTo(rx + 3, ry + Math.floor(s / 2));
+        context.lineTo(rx + Math.floor(s / 2), ry + 3);
+        context.moveTo(rx + Math.floor(s / 2), ry + s - 3);
+        context.lineTo(rx + s - 3, ry + Math.floor(s / 2));
+        context.stroke();
+
+        // Жёсткие рельефные грани
+        context.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        context.fillRect(rx, ry, s, 3);
+        context.fillRect(rx, ry, 3, s);
+
+        context.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        context.fillRect(rx, ry + s - 3, s, 3);
+        context.fillRect(rx + s - 3, ry, 3, s);
+      }
+      context.restore();
+    }
+
+    function drawMini(context, type) {
+      context.clearRect(0, 0, 120, 120);
+      if (!type) return;
+      var mat = SHAPES[type];
+      var size = 24;
+      var cols = mat[0].length;
+      var rows = mat.length;
+      var ox = (120 - cols * size) / 2;
+      var oy = (120 - rows * size) / 2;
+
+      context.save();
+      context.translate(ox, oy);
+      for (var y = 0; y < mat.length; y++) {
+        for (var x = 0; x < mat[y].length; x++) {
+          if (mat[y][x]) drawCell(context, x, y, size, COLORS[type], 1, false);
+        }
+      }
+      context.restore();
+    }
+
+    function drawBoard() {
+      ctx.clearRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
+
+      // Мягкий отсвет от активной фигуры на поле
+      if (current && state === 'playing') {
+        var cx = (current.x + current.matrix[0].length / 2) * BLOCK;
+        var cy = (current.y + current.matrix.length / 2) * BLOCK;
+        var grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 120);
+        grad.addColorStop(0, COLORS[current.type] + '22');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
+      }
+
+      // Чистая сетка
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.lineWidth = 1;
+      for (var x = 1; x < COLS; x++) {
+        ctx.beginPath();
+        ctx.moveTo(x * BLOCK, 0);
+        ctx.lineTo(x * BLOCK, ROWS * BLOCK);
+        ctx.stroke();
+      }
+      for (var y = 1; y < ROWS; y++) {
+        ctx.beginPath();
+        ctx.moveTo(0, y * BLOCK);
+        ctx.lineTo(COLS * BLOCK, y * BLOCK);
+        ctx.stroke();
+      }
+
+      // Шлейфы от Hard Drop
+      for (var t = 0; t < dropTrails.length; t++) {
+        var tr = dropTrails[t];
+        var tGrad = ctx.createLinearGradient(0, tr.y, 0, tr.y + tr.h);
+        tGrad.addColorStop(0, 'transparent');
+        tGrad.addColorStop(1, tr.color);
+        ctx.save();
+        ctx.globalAlpha = tr.life * 0.25;
+        ctx.fillStyle = tGrad;
+        ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
+        ctx.restore();
+      }
+
+      // Уложенные блоки
+      for (var r = 0; r < ROWS; r++) {
+        var isFlashing = flashRows.indexOf(r) !== -1;
+        for (var c = 0; c < COLS; c++) {
+          if (grid[r] && grid[r][c]) {
+            drawCell(ctx, c, r, BLOCK, isFlashing ? '#ffffff' : COLORS[grid[r][c]], 1, false);
+          }
+        }
+      }
+
+      // Активная фигура и её тень
+      if (current && flashRows.length === 0) {
+        var ghostY = current.y;
+        while (!collides(current, 0, ghostY - current.y + 1)) {
+          ghostY++;
+        }
+
+        for (var gy = 0; gy < current.matrix.length; gy++) {
+          for (var gx = 0; gx < current.matrix[gy].length; gx++) {
+            if (current.matrix[gy][gx] && ghostY + gy >= 0) {
+              drawCell(ctx, current.x + gx, ghostY + gy, BLOCK, COLORS[current.type], 0.35, true);
+            }
+          }
+        }
+
+        for (var py = 0; py < current.matrix.length; py++) {
+          for (var px = 0; px < current.matrix[py].length; px++) {
+            if (current.matrix[py][px] && current.y + py >= 0) {
+              drawCell(ctx, current.x + px, current.y + py, BLOCK, COLORS[current.type], 1, false);
+            }
+          }
+        }
+      }
+
+      // Искры при сгорании рядов
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+        ctx.restore();
+      }
+    }
+
+    function loop(time) {
+      time = time || 0;
+      var dt = Math.min(time - lastTime, 100);
+      lastTime = time;
+
+      updateSnow();
+      updateEffects(dt);
+
+      if (state === 'playing' && flashRows.length === 0 && current) {
+        playMs += dt;
+        vhsTimerEl.textContent = formatTimer(playMs);
+
+        dropCounter += dt;
+        if (dropCounter >= getDropInterval()) {
+          if (!collides(current, 0, 1)) {
+            current.y++;
+          } else {
+            lockPiece();
+          }
+          dropCounter = 0;
+        }
+      }
+
+      drawBoard();
+      requestAnimationFrame(loop);
+    }
+
+    startBtn.addEventListener('click', function () {
+      if (state === 'paused') togglePause();
+      else startGame();
+    });
+
+    pauseBtn.addEventListener('click', togglePause);
+
+    soundBtn.addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      setSoundIcon(soundEnabled);
+      if (bgMusic) {
+        if (soundEnabled && state === 'playing') bgMusic.play().catch(function () {});
+        else bgMusic.pause();
+      }
+    });
+
+    themeBtn.addEventListener('click', function () {
+      var isVhs = document.body.classList.toggle('theme-vhs');
+      try {
+        if (tg && tg.setHeaderColor) tg.setHeaderColor(isVhs ? '#050812' : '#090a0d');
+        if (tg && tg.setBackgroundColor) tg.setBackgroundColor(isVhs ? '#050812' : '#090a0d');
+      } catch (e) {}
+    });
+
+    sendBtn.addEventListener('click', function () {
+      var payload = JSON.stringify({ score: score, level: level, lines: lines });
+      if (tg) tg.sendData(payload);
+      else alert('Результат: ' + payload);
+    });
+
+    var repeatTimer = null;
+    var ctrlBtns = document.querySelectorAll('.ctrl-btn');
+    for (var i = 0; i < ctrlBtns.length; i++) {
+      (function (btn) {
+        var action = btn.getAttribute('data-action');
+        function run() {
+          if (action === 'left') movePiece(-1);
+          else if (action === 'right') movePiece(1);
+          else if (action === 'down') softDrop();
+          else if (action === 'rotate') rotatePiece();
+          else if (action === 'drop') hardDrop();
+        }
+        function start(e) {
+          e.preventDefault();
+          run();
+          if (action === 'left' || action === 'right' || action === 'down') {
+            clearInterval(repeatTimer);
+            repeatTimer = setInterval(run, 85);
+          }
+        }
+        function stop() { clearInterval(repeatTimer); }
+
+        btn.addEventListener('touchstart', start, { passive: false });
+        btn.addEventListener('touchend', stop);
+        btn.addEventListener('touchcancel', stop);
+        btn.addEventListener('mousedown', start);
+        btn.addEventListener('mouseup', stop);
+        btn.addEventListener('mouseleave', stop);
+      })(ctrlBtns[i]);
+    }
+
+    var tStartX = 0, tStartY = 0, tLastX = 0, tLastY = 0, tTime = 0, tMoved = false;
+
+    boardWrap.addEventListener('touchstart', function (e) {
+      if (state !== 'playing') return;
+      var t = e.touches[0];
+      tStartX = tLastX = t.clientX;
+      tStartY = tLastY = t.clientY;
+      tTime = Date.now();
+      tMoved = false;
+    }, { passive: true });
+
+    boardWrap.addEventListener('touchmove', function (e) {
+      if (state !== 'playing') return;
+      var t = e.touches[0];
+      var dx = t.clientX - tLastX;
+      var dy = t.clientY - tLastY;
+      if (Math.abs(dx) > 24) {
+        movePiece(dx > 0 ? 1 : -1);
+        tLastX = t.clientX;
+        tMoved = true;
+      }
+      if (dy > 26) {
+        softDrop();
+        tLastY = t.clientY;
+        tMoved = true;
+      }
+    }, { passive: true });
+
+    boardWrap.addEventListener('touchend', function (e) {
+      if (state !== 'playing') return;
+      var dt = Date.now() - tTime;
+      var totalDy = e.changedTouches[0].clientY - tStartY;
+      var totalDx = Math.abs(e.changedTouches[0].clientX - tStartX);
+      if (totalDy > 80 && totalDx < 50 && dt < 220) {
+        hardDrop();
+      } else if (!tMoved && dt < 250) {
+        rotatePiece();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.code === 'KeyP' || e.code === 'Escape') return togglePause();
+      if (state !== 'playing') return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') movePiece(-1);
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') movePiece(1);
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') softDrop();
+      else if (e.code === 'ArrowUp' || e.code === 'KeyW') rotatePiece();
+      else if (e.code === 'Space') { e.preventDefault(); hardDrop(); }
+    });
+
+    grid = createGrid();
+    initSnow();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

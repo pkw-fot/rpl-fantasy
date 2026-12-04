@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Neon Tetris</title>
+  <title>Слово Пацана — Тетрис</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0e17;
-      --panel: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f3f6ff;
-      --muted: #8b95b0;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.35);
-      --danger: #fb7185;
+      --bg: #111214;
+      --bg-top: #1d1f24;
+      --panel: #191b1f;
+      --border: #32363f;
+      --text: #e5e7eb;
+      --muted: #8a909e;
+      --accent: #b91c1c;
+      --accent-bright: #dc2626;
     }
 
     * {
@@ -30,9 +30,17 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at top, #171d33 0%, var(--bg) 70%);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at top, var(--bg-top) 0%, var(--bg) 75%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Arial Narrow", "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       touch-action: none;
     }
 
@@ -46,34 +54,37 @@
       gap: 10px;
     }
 
+    /* Верхняя панель статистики */
     .hud {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr auto;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     .stat-card {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      padding: 6px 8px;
       text-align: center;
-      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
 
     .stat-label {
       font-size: 10px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       color: var(--muted);
     }
 
     .stat-value {
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
+      color: #f3f4f6;
     }
 
     .icon-actions {
@@ -84,21 +95,22 @@
     .icon-btn {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 2px;
+      border: 1.5px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
 
     .icon-btn:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.14);
+      background: #272a31;
+      transform: translateY(1px);
     }
 
+    /* Центральная игровая область */
     .stage {
       flex: 1;
       min-height: 0;
@@ -109,7 +121,7 @@
     }
 
     .side-col {
-      width: 68px;
+      width: 72px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -117,30 +129,42 @@
 
     .mini-box {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
       padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      cursor: pointer;
+      gap: 6px;
     }
 
     .mini-box canvas {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
+    }
+
+    .badge-tag {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      margin: auto auto 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(185, 28, 28, 0.75);
+      border-right: 2px solid var(--accent);
+      padding-right: 4px;
     }
 
     .board-wrap {
       position: relative;
       height: 100%;
       aspect-ratio: 1 / 2;
-      max-width: calc(100% - 156px);
-      background: rgba(8, 10, 18, 0.85);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.06);
+      max-width: calc(100% - 82px);
+      background: #0c0d0f;
+      border: 2px solid #3a3f4a;
+      border-radius: 2px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(0, 0, 0, 0.9);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -153,11 +177,11 @@
       display: block;
     }
 
+    /* Оверлей старта / паузы / Game Over */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 12, 22, 0.84);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 13, 16, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -176,8 +200,13 @@
 
     .overlay h2 {
       margin: 0;
-      font-size: 24px;
-      letter-spacing: 0.04em;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3f4f6;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 6px;
     }
 
     .overlay p {
@@ -189,65 +218,70 @@
 
     .btn-primary {
       width: 100%;
-      max-width: 200px;
+      max-width: 210px;
       padding: 12px 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: 1.5px solid #ef4444;
+      border-radius: 2px;
+      background: var(--accent);
       color: #fff;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     .btn-secondary {
       width: 100%;
-      max-width: 200px;
+      max-width: 210px;
       padding: 11px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      background: #202329;
       color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
     .btn-primary:active, .btn-secondary:active {
-      transform: scale(0.97);
+      transform: translateY(1px);
+      filter: brightness(0.9);
     }
 
+    /* Экранное управление */
     .controls {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      gap: 6px;
       padding-top: 2px;
     }
 
     .ctrl-btn {
       height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      border-radius: 2px;
+      border: 1.5px solid var(--border);
       background: var(--panel);
       color: var(--text);
       font-size: 20px;
-      font-weight: 600;
+      font-weight: 700;
       display: grid;
       place-items: center;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
 
     .ctrl-btn.accent {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
+      background: rgba(185, 28, 28, 0.22);
+      border-color: var(--accent);
+      color: #fca5a5;
     }
 
     .ctrl-btn:active {
-      transform: scale(0.93);
-      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(1px);
+      background: #2b2f38;
     }
   </style>
 </head>
@@ -255,7 +289,7 @@
   <div class="app">
     <div class="hud">
       <div class="stat-card">
-        <div class="stat-label">Счёт</div>
+        <div class="stat-label">Очки</div>
         <div class="stat-value" id="score">0</div>
       </div>
       <div class="stat-card">
@@ -263,614 +297,8 @@
         <div class="stat-value" id="level">1</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Линии</div>
+        <div class="stat-label">Ряды</div>
         <div class="stat-value" id="lines">0</div>
       </div>
       <div class="icon-actions">
-        <button class="icon-btn" id="soundBtn" title="Звук">🔊</button>
-        <button class="icon-btn" id="pauseBtn" title="Пауза">⏸</button>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="side-col">
-        <div class="mini-box" id="holdBox" title="Отложить фигуру (Hold)">
-          <span class="stat-label">Hold</span>
-          <canvas id="holdCanvas"></canvas>
-        </div>
-      </div>
-
-      <div class="board-wrap" id="touchArea">
-        <canvas id="board"></canvas>
-        <div class="overlay" id="overlay">
-          <h2 id="overlayTitle">NEON TETRIS</h2>
-          <p id="overlayText">Свайпы по полю или кнопки снизу.<br>Тап по полю — поворот.</p>
-          <button class="btn-primary" id="startBtn">Играть</button>
-          <button class="btn-secondary hidden" id="sendBtn">Отправить рекорд</button>
-        </div>
-      </div>
-
-      <div class="side-col">
-        <div class="mini-box">
-          <span class="stat-label">Next</span>
-          <canvas id="nextCanvas"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <div class="controls">
-      <button class="ctrl-btn" data-action="left">◀</button>
-      <button class="ctrl-btn" data-action="down">▼</button>
-      <button class="ctrl-btn accent" data-action="rotate">↻</button>
-      <button class="ctrl-btn" data-action="right">▶</button>
-      <button class="ctrl-btn accent" data-action="drop">⤓</button>
-    </div>
-  </div>
-
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor('#0b0e17');
-      if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0e17');
-    }
-
-    const haptic = {
-      light: () => tg?.HapticFeedback?.impactOccurred('light'),
-      medium: () => tg?.HapticFeedback?.impactOccurred('medium'),
-      success: () => tg?.HapticFeedback?.notificationOccurred('success'),
-      error: () => tg?.HapticFeedback?.notificationOccurred('error')
-    };
-
-    let soundEnabled = true;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let audioCtx = null;
-
-    function playTone(freq, duration = 0.06, type = 'sine', gainVal = 0.08) {
-      if (!soundEnabled) return;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    }
-
-    const COLS = 10;
-    const ROWS = 20;
-    const BLOCK = 30;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const boardCanvas = document.getElementById('board');
-    const ctx = boardCanvas.getContext('2d');
-    boardCanvas.width = COLS * BLOCK * dpr;
-    boardCanvas.height = ROWS * BLOCK * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const nextCanvas = document.getElementById('nextCanvas');
-    const nextCtx = nextCanvas.getContext('2d');
-    const holdCanvas = document.getElementById('holdCanvas');
-    const holdCtx = holdCanvas.getContext('2d');
-
-    [nextCanvas, holdCanvas].forEach((c) => {
-      c.width = 112 * dpr;
-      c.height = 112 * dpr;
-      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-    });
-
-    const COLORS = {
-      I: '#22d3ee',
-      O: '#facc15',
-      T: '#c084fc',
-      S: '#4ade80',
-      Z: '#fb7185',
-      J: '#60a5fa',
-      L: '#fb923c'
-    };
-
-    const SHAPES = {
-      I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
-      O: [[1,1],[1,1]],
-      T: [[0,1,0],[1,1,1],[0,0,0]],
-      S: [[0,1,1],[1,1,0],[0,0,0]],
-      Z: [[1,1,0],[0,1,1],[0,0,0]],
-      J: [[1,0,0],[1,1,1],[0,0,0]],
-      L: [[0,0,1],[1,1,1],[0,0,0]]
-    };
-
-    let grid = [];
-    let bag = [];
-    let current = null;
-    let nextType = null;
-    let holdType = null;
-    let canHold = true;
-
-    let score = 0;
-    let level = 1;
-    let lines = 0;
-    let state = 'idle';
-    let lastTime = 0;
-    let dropCounter = 0;
-    let flashRows = [];
-
-    const scoreEl = document.getElementById('score');
-    const levelEl = document.getElementById('level');
-    const linesEl = document.getElementById('lines');
-    const overlay = document.getElementById('overlay');
-    const overlayTitle = document.getElementById('overlayTitle');
-    const overlayText = document.getElementById('overlayText');
-    const startBtn = document.getElementById('startBtn');
-    const sendBtn = document.getElementById('sendBtn');
-    const pauseBtn = document.getElementById('pauseBtn');
-    const soundBtn = document.getElementById('soundBtn');
-
-    function createGrid() {
-      return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-    }
-
-    function refillBag() {
-      const types = Object.keys(SHAPES);
-      for (let i = types.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [types[i], types[j]] = [types[j], types[i]];
-      }
-      bag.push(...types);
-    }
-
-    function getNextType() {
-      if (bag.length < 3) refillBag();
-      return bag.shift();
-    }
-
-    function createPiece(type) {
-      const matrix = SHAPES[type].map((r) => [...r]);
-      return {
-        type,
-        matrix,
-        x: Math.floor((COLS - matrix[0].length) / 2),
-        y: 0
-      };
-    }
-
-    function collides(piece, offsetX = 0, offsetY = 0, mat = piece.matrix) {
-      if (!piece || !mat) return false;
-      for (let y = 0; y < mat.length; y++) {
-        for (let x = 0; x < mat[y].length; x++) {
-          if (!mat[y][x]) continue;
-          const nx = piece.x + x + offsetX;
-          const ny = piece.y + y + offsetY;
-          if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
-          if (ny >= 0 && grid[ny][nx]) return true;
-        }
-      }
-      return false;
-    }
-
-    function rotateMatrix(mat) {
-      const N = mat.length;
-      const res = Array.from({ length: N }, () => Array(N).fill(0));
-      for (let y = 0; y < N; y++) {
-        for (let x = 0; x < N; x++) {
-          res[x][N - 1 - y] = mat[y][x];
-        }
-      }
-      return res;
-    }
-
-    function rotatePiece() {
-      if (state !== 'playing' || !current) return;
-      const rotated = rotateMatrix(current.matrix);
-      const kicks = [0, -1, 1, -2, 2];
-      for (const kick of kicks) {
-        if (!collides(current, kick, 0, rotated)) {
-          current.matrix = rotated;
-          current.x += kick;
-          haptic.light();
-          playTone(520, 0.04, 'triangle', 0.06);
-          return;
-        }
-      }
-    }
-
-    function movePiece(dx) {
-      if (state !== 'playing' || !current) return;
-      if (!collides(current, dx, 0)) {
-        current.x += dx;
-        haptic.light();
-        playTone(300, 0.03, 'sine', 0.04);
-      }
-    }
-
-    function softDrop() {
-      if (state !== 'playing' || !current) return;
-      if (!collides(current, 0, 1)) {
-        current.y++;
-        score += 1;
-        dropCounter = 0;
-        updateHUD();
-      } else {
-        lockPiece();
-      }
-    }
-
-    function hardDrop() {
-      if (state !== 'playing' || !current) return;
-      let dropped = 0;
-      while (!collides(current, 0, 1)) {
-        current.y++;
-        dropped++;
-      }
-      score += dropped * 2;
-      haptic.medium();
-      playTone(170, 0.08, 'sawtooth', 0.07);
-      lockPiece();
-      updateHUD();
-    }
-
-    function holdPiece() {
-      if (state !== 'playing' || !canHold || !current) return;
-      canHold = false;
-      const prevHold = holdType;
-      holdType = current.type;
-      current = prevHold ? createPiece(prevHold) : createPiece(nextType);
-      if (!prevHold) nextType = getNextType();
-      haptic.light();
-      playTone(440, 0.05, 'triangle', 0.05);
-      drawMini(holdCtx, holdType);
-      drawMini(nextCtx, nextType);
-    }
-
-    function lockPiece() {
-      if (!current) return;
-      current.matrix.forEach((row, y) => {
-        row.forEach((val, x) => {
-          if (val) {
-            const gy = current.y + y;
-            const gx = current.x + x;
-            if (gy >= 0 && gy < ROWS && gx >= 0 && gx < COLS) {
-              grid[gy][gx] = current.type;
-            }
-          }
-        });
-      });
-
-      const fullRows = [];
-      for (let y = 0; y < ROWS; y++) {
-        if (grid[y].every((cell) => cell !== null)) fullRows.push(y);
-      }
-
-      if (fullRows.length > 0) {
-        flashRows = fullRows;
-        current = null;
-        haptic.success();
-        playTone(660 + fullRows.length * 100, 0.14, 'triangle', 0.1);
-
-        const points = [0, 100, 300, 500, 800];
-        score += points[fullRows.length] * level;
-        lines += fullRows.length;
-        level = Math.floor(lines / 10) + 1;
-        updateHUD();
-
-        setTimeout(() => {
-          for (const rowIdx of fullRows.sort((a, b) => a - b)) {
-            grid.splice(rowIdx, 1);
-            grid.unshift(Array(COLS).fill(null));
-          }
-          flashRows = [];
-          spawnNext();
-        }, 140);
-      } else {
-        spawnNext();
-      }
-    }
-
-    function spawnNext() {
-      current = createPiece(nextType);
-      nextType = getNextType();
-      canHold = true;
-      drawMini(nextCtx, nextType);
-
-      if (collides(current, 0, 0)) {
-        gameOver();
-      }
-    }
-
-    function gameOver() {
-      state = 'gameover';
-      haptic.error();
-      playTone(130, 0.35, 'sawtooth', 0.09);
-      overlayTitle.textContent = 'ИГРА ОКОНЧЕНА';
-      overlayText.innerHTML = `Счёт: <b>${score}</b> • Уровень: <b>${level}</b> • Линии: <b>${lines}</b>`;
-      startBtn.textContent = 'Играть снова';
-      sendBtn.classList.remove('hidden');
-      overlay.classList.remove('hidden');
-    }
-
-    function startGame() {
-      grid = createGrid();
-      bag = [];
-      flashRows = [];
-      score = 0;
-      level = 1;
-      lines = 0;
-      holdType = null;
-      canHold = true;
-      nextType = getNextType();
-      current = createPiece(getNextType());
-      dropCounter = 0;
-      lastTime = performance.now();
-      state = 'playing';
-
-      updateHUD();
-      drawMini(nextCtx, nextType);
-      drawMini(holdCtx, null);
-      overlay.classList.add('hidden');
-      sendBtn.classList.add('hidden');
-      pauseBtn.textContent = '⏸';
-    }
-
-    function togglePause() {
-      if (state === 'playing') {
-        state = 'paused';
-        pauseBtn.textContent = '▶';
-        overlayTitle.textContent = 'ПАУЗА';
-        overlayText.textContent = 'Нажми, чтобы продолжить';
-        startBtn.textContent = 'Продолжить';
-        sendBtn.classList.add('hidden');
-        overlay.classList.remove('hidden');
-      } else if (state === 'paused') {
-        state = 'playing';
-        pauseBtn.textContent = '⏸';
-        overlay.classList.add('hidden');
-        lastTime = performance.now();
-      }
-    }
-
-    function updateHUD() {
-      scoreEl.textContent = score;
-      levelEl.textContent = level;
-      linesEl.textContent = lines;
-    }
-
-    function getDropInterval() {
-      return Math.max(95, 950 * Math.pow(0.86, level - 1));
-    }
-
-    function drawCell(context, x, y, size, color, alpha = 1, isGhost = false) {
-      const pad = 2;
-      const rx = x * size + pad;
-      const ry = y * size + pad;
-      const s = size - pad * 2;
-
-      context.save();
-      context.globalAlpha = alpha;
-      context.beginPath();
-      context.roundRect(rx, ry, s, s, 6);
-
-      if (isGhost) {
-        context.strokeStyle = color;
-        context.lineWidth = 2;
-        context.stroke();
-      } else {
-        context.fillStyle = color;
-        context.shadowColor = color;
-        context.shadowBlur = 10;
-        context.fill();
-
-        context.shadowBlur = 0;
-        context.fillStyle = 'rgba(255,255,255,0.28)';
-        context.beginPath();
-        context.roundRect(rx + 2, ry + 2, s - 4, s * 0.32, 3);
-        context.fill();
-      }
-      context.restore();
-    }
-
-    function drawMini(context, type) {
-      context.clearRect(0, 0, 112, 112);
-      if (!type) return;
-      const mat = SHAPES[type];
-      const size = 22;
-      const cols = mat[0].length;
-      const rows = mat.length;
-      const ox = (112 - cols * size) / 2;
-      const oy = (112 - rows * size) / 2;
-
-      context.save();
-      context.translate(ox, oy);
-      mat.forEach((row, y) => {
-        row.forEach((v, x) => {
-          if (v) drawCell(context, x, y, size, COLORS[type]);
-        });
-      });
-      context.restore();
-    }
-
-    function drawBoard() {
-      ctx.clearRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-      ctx.lineWidth = 1;
-      for (let x = 1; x < COLS; x++) {
-        ctx.beginPath();
-        ctx.moveTo(x * BLOCK, 0);
-        ctx.lineTo(x * BLOCK, ROWS * BLOCK);
-        ctx.stroke();
-      }
-      for (let y = 1; y < ROWS; y++) {
-        ctx.beginPath();
-        ctx.moveTo(0, y * BLOCK);
-        ctx.lineTo(COLS * BLOCK, y * BLOCK);
-        ctx.stroke();
-      }
-
-      for (let y = 0; y < ROWS; y++) {
-        const isFlashing = flashRows.includes(y);
-        for (let x = 0; x < COLS; x++) {
-          if (grid[y] && grid[y][x]) {
-            drawCell(ctx, x, y, BLOCK, isFlashing ? '#ffffff' : COLORS[grid[y][x]]);
-          }
-        }
-      }
-
-      if (!current || flashRows.length > 0) return;
-
-      let ghostY = current.y;
-      while (!collides(current, 0, ghostY - current.y + 1)) {
-        ghostY++;
-      }
-      current.matrix.forEach((row, y) => {
-        row.forEach((val, x) => {
-          if (val && ghostY + y >= 0) {
-            drawCell(ctx, current.x + x, ghostY + y, BLOCK, COLORS[current.type], 0.35, true);
-          }
-        });
-      });
-
-      current.matrix.forEach((row, y) => {
-        row.forEach((val, x) => {
-          if (val && current.y + y >= 0) {
-            drawCell(ctx, current.x + x, current.y + y, BLOCK, COLORS[current.type]);
-          }
-        });
-      });
-    }
-
-    function loop(time = 0) {
-      const dt = Math.min(time - lastTime, 100);
-      lastTime = time;
-
-      if (state === 'playing' && flashRows.length === 0 && current) {
-        dropCounter += dt;
-        if (dropCounter >= getDropInterval()) {
-          if (!collides(current, 0, 1)) {
-            current.y++;
-          } else {
-            lockPiece();
-          }
-          dropCounter = 0;
-        }
-      }
-
-      drawBoard();
-      requestAnimationFrame(loop);
-    }
-
-    startBtn.addEventListener('click', () => {
-      if (state === 'paused') togglePause();
-      else startGame();
-    });
-
-    pauseBtn.addEventListener('click', togglePause);
-
-    soundBtn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
-    });
-
-    document.getElementById('holdBox').addEventListener('click', holdPiece);
-
-    sendBtn.addEventListener('click', () => {
-      const payload = JSON.stringify({ score, level, lines });
-      if (tg) {
-        tg.sendData(payload);
-      } else {
-        alert('Результат (вне Telegram): ' + payload);
-      }
-    });
-
-    let repeatTimer = null;
-    document.querySelectorAll('.ctrl-btn').forEach((btn) => {
-      const action = btn.dataset.action;
-      const run = () => {
-        if (action === 'left') movePiece(-1);
-        else if (action === 'right') movePiece(1);
-        else if (action === 'down') softDrop();
-        else if (action === 'rotate') rotatePiece();
-        else if (action === 'drop') hardDrop();
-      };
-
-      const start = (e) => {
-        e.preventDefault();
-        run();
-        if (action === 'left' || action === 'right' || action === 'down') {
-          clearInterval(repeatTimer);
-          repeatTimer = setInterval(run, 85);
-        }
-      };
-
-      const stop = () => clearInterval(repeatTimer);
-
-      btn.addEventListener('touchstart', start, { passive: false });
-      btn.addEventListener('touchend', stop);
-      btn.addEventListener('touchcancel', stop);
-      btn.addEventListener('mousedown', start);
-      btn.addEventListener('mouseup', stop);
-      btn.addEventListener('mouseleave', stop);
-    });
-
-    const touchArea = document.getElementById('touchArea');
-    let tStartX = 0, tStartY = 0, tLastX = 0, tLastY = 0, tTime = 0, tMoved = false;
-
-    touchArea.addEventListener('touchstart', (e) => {
-      if (state !== 'playing') return;
-      const t = e.touches[0];
-      tStartX = tLastX = t.clientX;
-      tStartY = tLastY = t.clientY;
-      tTime = Date.now();
-      tMoved = false;
-    }, { passive: true });
-
-    touchArea.addEventListener('touchmove', (e) => {
-      if (state !== 'playing') return;
-      const t = e.touches[0];
-      const dx = t.clientX - tLastX;
-      const dy = t.clientY - tLastY;
-
-      if (Math.abs(dx) > 24) {
-        movePiece(dx > 0 ? 1 : -1);
-        tLastX = t.clientX;
-        tMoved = true;
-      }
-      if (dy > 26) {
-        softDrop();
-        tLastY = t.clientY;
-        tMoved = true;
-      }
-    }, { passive: true });
-
-    touchArea.addEventListener('touchend', (e) => {
-      if (state !== 'playing') return;
-      const dt = Date.now() - tTime;
-      const totalDy = e.changedTouches[0].clientY - tStartY;
-      const totalDx = Math.abs(e.changedTouches[0].clientX - tStartX);
-
-      if (totalDy > 80 && totalDx < 50 && dt < 220) {
-        hardDrop();
-      } else if (!tMoved && dt < 250) {
-        rotatePiece();
-      }
-    }, { passive: true });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'KeyP' || e.code === 'Escape') return togglePause();
-      if (state !== 'playing') return;
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') movePiece(-1);
-      else if (e.code === 'ArrowRight' || e.code === 'KeyD') movePiece(1);
-      else if (e.code === 'ArrowDown' || e.code === 'KeyS') softDrop();
-      else if (e.code === 'ArrowUp' || e.code === 'KeyW') rotatePiece();
-      else if (e.code === 'Space') { e.preventDefault(); hardDrop(); }
-      else if (e.code === 'KeyC' || e.code === 'ShiftLeft') holdPiece();
-    });
-
-    requestAnimationFrame(loop);
-  </script>
-</body>
-</html>
+        <button class="icon-btn" id="soundBtn" title="Зву

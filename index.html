@@ -302,6 +302,8 @@
   </style>
 </head>
 <body>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
   <div class="app">
     <div id="errBox"></div>
 
@@ -385,6 +387,9 @@
     };
 
     var soundEnabled = true;
+    var bgMusic = document.getElementById('bgMusic');
+    if (bgMusic) bgMusic.volume = 0.35;
+
     var AudioCtx = window.AudioContext || window.webkitAudioContext;
     var audioCtx = null;
 
@@ -728,6 +733,10 @@
       lastTime = performance.now();
       state = 'playing';
 
+      if (soundEnabled && bgMusic) {
+        bgMusic.play().catch(function () {});
+      }
+
       updateHUD();
       drawMini(nextCtx, nextType);
       nextCharEl.textContent = CHAR_NAMES[nextType];
@@ -740,6 +749,7 @@
       if (state === 'playing') {
         state = 'paused';
         pauseBtn.textContent = '▶';
+        if (bgMusic) bgMusic.pause();
         overlayTitle.textContent = 'ПЕРЕКУР';
         overlayText.textContent = 'Марат, не тормози';
         startBtn.textContent = 'Дальше';
@@ -748,6 +758,7 @@
       } else if (state === 'paused') {
         state = 'playing';
         pauseBtn.textContent = '⏸';
+        if (soundEnabled && bgMusic) bgMusic.play().catch(function () {});
         overlay.classList.add('hidden');
         lastTime = performance.now();
       }
@@ -898,6 +909,10 @@
     soundBtn.addEventListener('click', function () {
       soundEnabled = !soundEnabled;
       soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (bgMusic) {
+        if (soundEnabled && state === 'playing') bgMusic.play().catch(function () {});
+        else bgMusic.pause();
+      }
     });
 
     sendBtn.addEventListener('click', function () {

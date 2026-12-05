@@ -21,7 +21,7 @@
       --accent: #dc2626;
       --accent-soft: rgba(220, 38, 38, 0.24);
       --accent-text: #fca5a5;
-      --board-bg: rgba(7, 9, 14, 0.88);
+      --board-bg: rgba(7, 9, 13, 0.9);
     }
 
     body.theme-vhs {
@@ -36,7 +36,7 @@
       --accent: #ef4444;
       --accent-soft: rgba(239, 68, 68, 0.26);
       --accent-text: #fecaca;
-      --board-bg: rgba(4, 7, 18, 0.9);
+      --board-bg: rgba(4, 7, 18, 0.92);
     }
 
     html, body, div, button, canvas, span, h2, p, svg, img {
@@ -265,28 +265,17 @@
       overflow: hidden;
     }
 
-    .board-wrap.shake-sm {
-      animation: shakeSm 0.16s linear;
+    /* Тряска стакана и VHS-глитч на 4 линии (Тетрис) */
+    .board-wrap.tetris-shake {
+      animation: tetrisShake 0.28s linear;
     }
 
-    .board-wrap.shake-lg {
-      animation: shakeLg 0.3s linear;
-    }
-
-    @keyframes shakeSm {
+    @keyframes tetrisShake {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-3px, 2px); }
-      50% { transform: translate(3px, -2px); }
-      75% { transform: translate(-2px, -1px); }
-    }
-
-    @keyframes shakeLg {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-6px, 4px); }
-      30% { transform: translate(6px, -4px); }
-      45% { transform: translate(-5px, -3px); }
-      60% { transform: translate(5px, 3px); }
-      75% { transform: translate(-3px, 2px); }
+      15% { transform: translate(-4px, 3px); }
+      35% { transform: translate(4px, -2px); }
+      55% { transform: translate(-3px, -2px); }
+      75% { transform: translate(3px, 2px); }
     }
 
     #board {
@@ -302,8 +291,8 @@
       opacity: 0;
       transition: opacity 0.35s ease;
       box-shadow:
-        inset 0 0 28px rgba(186, 230, 253, 0.55),
-        inset 0 0 8px rgba(255, 255, 255, 0.7);
+        inset 0 0 28px rgba(186, 230, 253, 0.5),
+        inset 0 0 8px rgba(255, 255, 255, 0.65);
       z-index: 3;
     }
 
@@ -312,14 +301,45 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.35) 10%, rgba(245, 158, 11, 0.45) 100%);
-      transition: opacity 0.28s ease-out;
+      background: radial-gradient(circle, rgba(255, 243, 196, 0.35) 10%, rgba(244, 162, 54, 0.32) 100%);
+      transition: opacity 0.24s ease-out;
       z-index: 4;
     }
 
     .flash-overlay.active {
       opacity: 1;
       transition: none;
+    }
+
+    /* Слой короткого VHS-глитча на 4 линии */
+    .glitch-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 2px,
+          rgba(239, 68, 68, 0.14) 2px,
+          rgba(56, 189, 248, 0.14) 5px,
+          transparent 5px,
+          transparent 11px
+        );
+      mix-blend-mode: screen;
+    }
+
+    .glitch-overlay.active {
+      animation: vhsGlitchFlash 0.24s steps(3, end);
+    }
+
+    @keyframes vhsGlitchFlash {
+      0% { opacity: 0.95; transform: translateX(-5px) skewX(-2deg); }
+      35% { opacity: 0.75; transform: translateX(6px) skewX(2deg); }
+      70% { opacity: 0.5; transform: translateX(-3px); }
+      100% { opacity: 0; transform: translateX(0); }
     }
 
     .vhs-hud {
@@ -354,27 +374,6 @@
       50% { opacity: 0.15; }
     }
 
-    .callout {
-      position: absolute;
-      left: 50%;
-      top: 40%;
-      transform: translate(-50%, -50%);
-      background: rgba(10, 11, 15, 0.94);
-      border: 1px solid var(--accent);
-      border-left: 4px solid var(--accent);
-      color: #ffffff;
-      padding: 6px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      pointer-events: none;
-      display: none;
-      z-index: 7;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-    }
-
     .side-col {
       width: 92px;
       display: flex;
@@ -393,8 +392,8 @@
     }
 
     .vova-card.mood-hype {
-      border-color: #facc15;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+      border-color: #f4a236;
+      box-shadow: 0 0 14px rgba(244, 162, 54, 0.35);
     }
 
     .vova-card.mood-stress {
@@ -453,7 +452,6 @@
       display: block;
     }
 
-    /* Оверлей старта / паузы / конца */
     .overlay {
       position: absolute;
       inset: 0;
@@ -491,7 +489,6 @@
       line-height: 1.4;
     }
 
-    /* Модалка таблицы рекордов */
     .lb-modal {
       position: fixed;
       inset: 0;
@@ -742,11 +739,11 @@
         <canvas id="board" width="300" height="600"></canvas>
         <div class="frost-overlay" id="frostOverlay"></div>
         <div class="flash-overlay" id="flashOverlay"></div>
+        <div class="glitch-overlay" id="glitchOverlay"></div>
         <div class="vhs-hud">
           <span><i class="rec-dot"></i>REC 1989</span>
           <span id="vhsTimer">00:00</span>
         </div>
-        <div class="callout" id="callout"></div>
         <div class="overlay" id="overlay">
           <h2 id="overlayTitle">СЛОВО ПАЦАНА</h2>
           <p id="overlayText">1989. Казань.</p>
@@ -933,15 +930,15 @@
       if (speechText) vovaSpeech.textContent = speechText;
     }
 
-    function triggerVovaHype(text) {
+    function triggerVovaHype() {
       clearTimeout(vovaHypeTimer);
-      setVovaMood('hype', text || 'Ровно.');
+      setVovaMood('hype', 'Хорош.');
       vovaHypeTimer = setTimeout(function () {
         if (state === 'playing') {
           if (isDanger) setVovaMood('stress', 'Поджимает.');
           else setVovaMood('idle', 'Нормально.');
         }
-      }, 1400);
+      }, 1300);
     }
 
     var soundEnabled = true;
@@ -969,7 +966,6 @@
       } catch (e) {}
     }
 
-    // Глухой тяжёлый звук оседания бетонных этажей
     function playFloorSettle() {
       if (!soundEnabled || !AudioCtx) return;
       try {
@@ -978,14 +974,14 @@
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(95, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(34, audioCtx.currentTime + 0.16);
+        osc.frequency.setValueAtTime(92, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.17);
         gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.19);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.18);
+        osc.stop(audioCtx.currentTime + 0.19);
       } catch (e) {}
     }
 
@@ -1060,15 +1056,15 @@
     setTimeout(resizeBoard, 50);
     setTimeout(resizeBoard, 250);
 
-    // Палитра панельного дома (холодный бетон + тёплые окна)
+    // Приглушённая бетонно-зимняя палитра советской панельки
     var COLORS = {
-      O: '#f59e0b', // двустворчатое окно (тёплый янтарный свет)
-      I: '#22d3ee', // стеклоблоки подъезда (холодный бирюзовый)
-      T: '#64748b', // плита с балконом (серо-голубой бетон)
-      L: '#94a3b8', // светлый бетон со стыками и битумом
-      J: '#0d9488', // мелкая зелёно-бирюзовая плитка
-      S: '#475569', // техническая плита с вентрешёткой/трубой
-      Z: '#b45309'  // выцветший терракотовый кирпич
+      O: '#F4A236', // тёплое янтарное окно
+      I: '#7A99AC', // холодные подъездные стеклоблоки
+      T: '#3B4248', // тёмно-серая бетонная плита с балконом
+      L: '#6C757D', // светло-серая выбеленная панель со стыками
+      J: '#2B3035', // графитовый мокрый бетон
+      S: '#6E473B', // выцветший советский кирпич (светлее)
+      Z: '#593A31'  // выцветший советский кирпич (темнее)
     };
 
     var SHAPES = {
@@ -1082,14 +1078,6 @@
     };
 
     var RANKS = ['Чушпан', 'Скорлупа', 'Пришитый', 'Старший', 'Авторитет', 'Смотрящий'];
-
-    var COMBO_CALLOUTS = {
-      2: ['РОВНО', 'ЧИСТО'],
-      3: ['ПО ДЕЛУ', 'ХОРОШ'],
-      4: ['КРАСИВО', 'МОЩНО']
-    };
-
-    var VOVA_HYPE_LINES = ['Ровно.', 'Чисто.', 'По делу.', 'Хорош.'];
     var GAMEOVER_QUOTES = ['Не вывез.', 'Бывает.', 'В другой раз.', 'Соберись.'];
 
     var grid = [];
@@ -1105,7 +1093,6 @@
     var dropCounter = 0;
     var playMs = 0;
     var flashRows = [];
-    var calloutTimer = null;
 
     var particles = [];
     var dropTrails = [];
@@ -1117,9 +1104,9 @@
     var obshakLabel = document.getElementById('obshakLabel');
     var obshakFill = document.getElementById('obshakFill');
     var nextCard = document.getElementById('nextCard');
-    var calloutEl = document.getElementById('callout');
     var frostOverlay = document.getElementById('frostOverlay');
     var flashOverlay = document.getElementById('flashOverlay');
+    var glitchOverlay = document.getElementById('glitchOverlay');
     var vhsTimerEl = document.getElementById('vhsTimer');
     var overlay = document.getElementById('overlay');
     var overlayTitle = document.getElementById('overlayTitle');
@@ -1132,7 +1119,6 @@
     var soundIcon = document.getElementById('soundIcon');
     var themeBtn = document.getElementById('themeBtn');
 
-    // Элементы таблицы рекордов
     var lbBtn = document.getElementById('lbBtn');
     var lbModal = document.getElementById('lbModal');
     var lbCloseBtn = document.getElementById('lbCloseBtn');
@@ -1196,39 +1182,45 @@
       else alert('Рекорд для /top: ' + payload);
     });
 
-    function showCallout(text) {
-      calloutEl.textContent = text;
-      calloutEl.style.display = 'block';
-      clearTimeout(calloutTimer);
-      calloutTimer = setTimeout(function () {
-        calloutEl.style.display = 'none';
-      }, 850);
-    }
-
-    function triggerImpact(isBig) {
-      boardWrap.classList.remove('shake-sm', 'shake-lg');
-      void boardWrap.offsetWidth;
-      boardWrap.classList.add(isBig ? 'shake-lg' : 'shake-sm');
-
+    function triggerLineEffects(clearedCount) {
+      // Тёплая вспышка света во всех окнах этажа
       flashOverlay.classList.add('active');
       setTimeout(function () {
         flashOverlay.classList.remove('active');
-      }, isBig ? 140 : 85);
+      }, clearedCount >= 4 ? 150 : 90);
+
+      // Тряска стакана и короткий VHS-глитч при очистке 4 линий (Тетрис)
+      if (clearedCount >= 4) {
+        boardWrap.classList.remove('tetris-shake');
+        glitchOverlay.classList.remove('active');
+        void boardWrap.offsetWidth;
+        boardWrap.classList.add('tetris-shake');
+        glitchOverlay.classList.add('active');
+      }
     }
 
+    // Крошка бетона, снежная пыль и тёплые искры
     function spawnRowParticles(rowIdx) {
       for (var c = 0; c < COLS; c++) {
         var cell = grid[rowIdx] && grid[rowIdx][c];
-        // Крошка бетона + жёлтые искры света
-        var col = cell ? (cell.type === 'O' ? '#fde047' : COLORS[cell.type]) : '#94a3b8';
-        for (var k = 0; k < 4; k++) {
+        var baseCol = cell ? COLORS[cell.type] : '#6C757D';
+        for (var k = 0; k < 5; k++) {
+          var pCol = baseCol;
+          var pSize = 3 + Math.floor(Math.random() * 3);
+          if (k === 0) {
+            pCol = '#E2E8F0'; // снежная пыль
+            pSize = 2;
+          } else if (k === 1) {
+            pCol = '#FFD166'; // искра света
+            pSize = 2;
+          }
           particles.push({
-            x: c * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 16,
-            y: rowIdx * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 12,
-            vx: (Math.random() - 0.5) * 5.2,
-            vy: -1.4 - Math.random() * 4.2,
-            size: 3 + Math.floor(Math.random() * 4),
-            color: k === 0 ? '#fef08a' : col,
+            x: c * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 18,
+            y: rowIdx * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 5.8,
+            vy: -1.6 - Math.random() * 4.4,
+            size: pSize,
+            color: pCol,
             life: 1
           });
         }
@@ -1241,8 +1233,8 @@
         var p = particles[i];
         p.x += p.vx * step;
         p.y += p.vy * step;
-        p.vy += 0.24 * step;
-        p.life -= 0.032 * step;
+        p.vy += 0.25 * step;
+        p.life -= 0.03 * step;
         if (p.life <= 0) particles.splice(i, 1);
       }
       for (var j = dropTrails.length - 1; j >= 0; j--) {
@@ -1456,23 +1448,17 @@
       if (fullRows.length > 0) {
         flashRows = fullRows;
         current = null;
-        if (fullRows.length >= 3) haptic.heavy();
+        if (fullRows.length >= 4) haptic.heavy();
         else haptic.success();
 
-        // Вспышка света во всех окнах этажа
-        playTone(540 + fullRows.length * 70, 0.1, 'triangle', 0.06);
+        playTone(540 + fullRows.length * 65, 0.1, 'triangle', 0.06);
 
         for (var f = 0; f < fullRows.length; f++) {
           spawnRowParticles(fullRows[f]);
         }
 
-        triggerImpact(fullRows.length >= 3);
-
-        if (fullRows.length >= 2) {
-          var qList = COMBO_CALLOUTS[Math.min(fullRows.length, 4)];
-          showCallout(qList[Math.floor(Math.random() * qList.length)]);
-        }
-        triggerVovaHype(VOVA_HYPE_LINES[Math.floor(Math.random() * VOVA_HYPE_LINES.length)]);
+        triggerLineEffects(fullRows.length);
+        triggerVovaHype();
 
         var pts = [0, 100, 300, 500, 800];
         score += pts[fullRows.length] * level;
@@ -1489,7 +1475,6 @@
             grid.unshift(empty);
           }
           flashRows = [];
-          // Глухой тяжёлый звук оседания верхних этажей
           playFloorSettle();
           updateFrostAndMood();
           spawnNext();
@@ -1533,7 +1518,6 @@
       setVovaMood('lose', 'Не вывез.');
       saveRecord(score, level, lines);
       haptic.error();
-      triggerImpact(true);
       playTone(110, 0.35, 'sawtooth', 0.08);
       var quote = GAMEOVER_QUOTES[Math.floor(Math.random() * GAMEOVER_QUOTES.length)];
       overlayTitle.textContent = 'ВСЁ';
@@ -1620,8 +1604,8 @@
       return Math.max(95, 950 * Math.pow(0.86, level - 1));
     }
 
-    // Отрисовка элементов советской панельки
-    function drawMaterialBlock(context, x, y, size, type, nb, isLocked, hasSnowTop, hasIciclesBottom, isFlashing) {
+    // Отрисовка реалистичных блоков советской панельки
+    function drawMaterialBlock(context, x, y, size, type, nb, isLocked, hasSnowTop, isFlashing) {
       var rx = x * size;
       var ry = y * size;
       var s = size;
@@ -1629,11 +1613,13 @@
       context.save();
 
       if (isFlashing) {
-        // Вспышка яркого тёплого света люстр при закрытии этажа
-        context.fillStyle = '#fef08a';
+        // Резкая вспышка тёплого бело-жёлтого света во всех окнах этажа
+        context.fillStyle = '#FFF7D6';
         context.fillRect(rx, ry, s, s);
-        context.fillStyle = 'rgba(255, 255, 255, 0.75)';
-        context.fillRect(rx + 3, ry + 3, s - 6, s - 6);
+        context.fillStyle = '#FFD166';
+        context.fillRect(rx + 2, ry + 2, s - 4, s - 4);
+        context.fillStyle = '#FFFFFF';
+        context.fillRect(rx + 6, ry + 6, s - 12, s - 12);
         context.restore();
         return;
       }
@@ -1641,175 +1627,138 @@
       var nbCount = (nb.top ? 1 : 0) + (nb.bottom ? 1 : 0) + (nb.left ? 1 : 0) + (nb.right ? 1 : 0);
 
       if (type === 'O') {
-        // Двустворчатое окно с форточкой, тёплым янтарным светом, тюлем и цветком
+        // Светящееся окно квартиры: #F4A236 / #FFD166 в тёмно-коричневой раме с форточкой
         var wGrad = context.createLinearGradient(rx, ry, rx, ry + s);
-        wGrad.addColorStop(0, '#fde047');
-        wGrad.addColorStop(0.6, '#f59e0b');
-        wGrad.addColorStop(1, '#d97706');
+        wGrad.addColorStop(0, '#FFD166');
+        wGrad.addColorStop(1, '#F4A236');
         context.fillStyle = wGrad;
         context.fillRect(rx, ry, s, s);
 
-        // Полупрозрачный силуэт тюля сбоку
+        // Тёплый блик стекла и лёгкий силуэт тюля
         context.fillStyle = 'rgba(255, 251, 235, 0.28)';
-        if (!nb.left) {
-          context.fillRect(rx + 3, ry + 3, 7, s - 6);
-        }
+        if (!nb.left) context.fillRect(rx + 3, ry + 3, 6, s - 6);
 
-        // Горшок с цветком на правом нижнем подоконнике
-        if (nb.top && nb.left) {
-          context.fillStyle = '#78350f';
-          context.fillRect(rx + s - 13, ry + s - 10, 8, 6);
-          context.fillStyle = '#166534';
-          context.fillRect(rx + s - 12, ry + s - 15, 6, 5);
-          context.fillRect(rx + s - 14, ry + s - 13, 3, 3);
-        }
-
-        // Форточка в правом верхнем углу окна
+        // Форточка в правом верхнем углу
         if (!nb.top && nb.left) {
-          context.fillStyle = '#451a03';
-          context.fillRect(rx, ry + Math.floor(s * 0.55), s, 2);
+          context.fillStyle = '#3E2723';
+          context.fillRect(rx, ry + Math.floor(s * 0.54), s, 2);
         }
 
-        // Деревянная рама-крестовина по внутренним швам 2x2
-        context.fillStyle = '#451a03';
+        // Тёмно-коричневая деревянная рама по периметру и крестовине
+        context.fillStyle = '#3E2723';
+        if (!nb.top) context.fillRect(rx, ry, s, 3);
+        if (!nb.bottom) context.fillRect(rx, ry + s - 3, s, 3);
+        if (!nb.left) context.fillRect(rx, ry, 3, s);
+        if (!nb.right) context.fillRect(rx + s - 3, ry, 3, s);
         if (nb.right) context.fillRect(rx + s - 2, ry, 2, s);
         if (nb.left) context.fillRect(rx, ry, 2, s);
         if (nb.bottom) context.fillRect(rx, ry + s - 2, s, 2);
         if (nb.top) context.fillRect(rx, ry, s, 2);
       } else if (type === 'I') {
-        // Подъездные стеклоблоки (холодный бирюзовый люминесцентный свет)
-        context.fillStyle = '#155e75';
+        // Подъездные стеклоблоки: холодный бледно-голубой свет (#7A99AC) + металлическая рама
+        context.fillStyle = '#536B7A';
         context.fillRect(rx, ry, s, s);
 
-        // Сетка 2x2 матовых стеклоблоков внутри клетки
         var half = Math.floor(s / 2);
         for (var gy = 0; gy < 2; gy++) {
           for (var gx = 0; gx < 2; gx++) {
             var bx = rx + gx * half + 2;
             var by = ry + gy * half + 2;
             var bs = half - 3;
-            context.fillStyle = '#22d3ee';
-            context.globalAlpha = 0.35;
+            context.fillStyle = '#7A99AC';
             context.fillRect(bx, by, bs, bs);
-            context.globalAlpha = 0.65;
-            context.fillStyle = '#a5f3fc';
+            context.fillStyle = 'rgba(226, 238, 246, 0.42)';
             context.fillRect(bx + 1, by + 1, bs - 3, 2);
           }
         }
-        context.globalAlpha = 1;
-
         // Металлическая рама
-        context.fillStyle = '#083344';
+        context.fillStyle = '#2B3740';
         context.fillRect(rx + half - 1, ry, 2, s);
         context.fillRect(rx, ry + half - 1, s, 2);
       } else if (type === 'T') {
-        // Серо-голубая бетонная плита + выступ балкона с ржавыми перилами на центре
-        context.fillStyle = '#475569';
+        // Тёмно-серая бетонная плита (#3B4248) с балконным козырьком / перилами
+        context.fillStyle = '#3B4248';
         context.fillRect(rx, ry, s, s);
 
-        // Текстура бетона
-        context.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        // Зерно бетона
+        context.fillStyle = 'rgba(255, 255, 255, 0.06)';
         context.fillRect(rx + 4, ry + 5, 4, 2);
         context.fillRect(rx + s - 9, ry + s - 7, 5, 2);
 
         if (nbCount >= 3) {
-          // Центральная клетка: балконная плита и ржавые перила
-          context.fillStyle = '#1e293b';
-          context.fillRect(rx + 2, ry + 6, s - 4, s - 10);
-          // Ржавые вертикальные прутья перил
-          context.fillStyle = '#9a3412';
+          // Выступающий балконный козырёк и перила
+          context.fillStyle = '#22272B';
+          context.fillRect(rx + 3, ry + 7, s - 6, s - 11);
+          // Перила
+          context.fillStyle = '#6C757D';
           context.fillRect(rx + 2, ry + 8, s - 4, 2);
           for (var px = 5; px < s - 3; px += 5) {
             context.fillRect(rx + px, ry + 8, 2, s - 12);
           }
-          // Бетонное основание балкона
-          context.fillStyle = '#94a3b8';
-          context.fillRect(rx + 1, ry + s - 6, s - 2, 4);
+          // Козырёк с лёгкой снежной присыпкой
+          context.fillStyle = '#525A62';
+          context.fillRect(rx + 1, ry + 4, s - 2, 3);
+          context.fillStyle = 'rgba(241, 245, 249, 0.75)';
+          context.fillRect(rx + 2, ry + 3, s - 4, 1);
         }
       } else if (type === 'L') {
-        // Светло-серый бетон с тёмными резиновыми стыками и каплями битума
-        context.fillStyle = '#64748b';
+        // Светло-серая выбеленная стеновая панель (#6C757D) с тёмными резиновыми стыками
+        context.fillStyle = '#6C757D';
         context.fillRect(rx, ry, s, s);
 
-        // Выбеленный оттенок плиты
-        context.fillStyle = 'rgba(226, 232, 240, 0.2)';
+        context.fillStyle = 'rgba(241, 245, 249, 0.14)';
         context.fillRect(rx + 2, ry + 2, s - 4, s - 4);
 
-        // Тёмный резиновый шов стыка и капли битума
-        context.fillStyle = '#0f172a';
+        // Тёмные резиновые швы стыков между секциями
+        context.fillStyle = '#1E2226';
         context.fillRect(rx, ry + Math.floor(s * 0.5), s, 2);
-        context.fillRect(rx + 7, ry + Math.floor(s * 0.5), 2, 5);
-        context.fillRect(rx + s - 10, ry + Math.floor(s * 0.5), 2, 7);
+        context.fillRect(rx + Math.floor(s * 0.5), ry, 2, Math.floor(s * 0.5));
       } else if (type === 'J') {
-        // Советская мелкая квадратная фасадная плитка (зелёно-бирюзовая) с бликом
-        context.fillStyle = '#115e59';
+        // Графитово-серый мокрый бетон (#2B3035)
+        context.fillStyle = '#2B3035';
         context.fillRect(rx, ry, s, s);
 
-        var tSize = 7;
-        for (var ty = 1; ty < s - 2; ty += tSize) {
-          for (var tx = 1; tx < s - 2; tx += tSize) {
-            context.fillStyle = ((tx + ty) % 2 === 0) ? '#0d9488' : '#0f766e';
-            context.fillRect(rx + tx, ry + ty, tSize - 1, tSize - 1);
-          }
-        }
-        // Глянцевый диагональный блик на плитке
-        context.fillStyle = 'rgba(204, 251, 241, 0.25)';
-        context.fillRect(rx + 3, ry + 3, 8, 2);
-        context.fillRect(rx + 3, ry + 5, 4, 2);
-      } else if (type === 'S') {
-        // Техническая бетонная плита с металлической вентрешёткой и газовой трубой
-        context.fillStyle = '#334155';
+        // Влажный приглушённый отблеск бетона
+        context.fillStyle = 'rgba(148, 163, 184, 0.12)';
+        context.fillRect(rx + 4, ry + 4, Math.floor(s * 0.55), 3);
+        context.fillRect(rx + 4, ry + 9, Math.floor(s * 0.3), 2);
+      } else if (type === 'S' || type === 'Z') {
+        // Выцветший старый советский кирпич (#6E473B и #593A31) с тёмной расшивкой
+        var brickMain = (type === 'S') ? '#6E473B' : '#593A31';
+        var brickAlt = (type === 'S') ? '#613E33' : '#4D3129';
+
+        context.fillStyle = '#261915'; // тёмная расшивка швов
         context.fillRect(rx, ry, s, s);
 
-        if (nbCount >= 2) {
-          // Металлическая вентиляционная решётка
-          context.fillStyle = '#0f172a';
-          context.fillRect(rx + 5, ry + 5, s - 10, s - 10);
-          context.fillStyle = '#94a3b8';
-          for (var vy = 7; vy < s - 6; vy += 4) {
-            context.fillRect(rx + 7, ry + vy, s - 14, 2);
-          }
-        } else {
-          // Газовая труба вдоль стены с тонкой полоской снега сверху
-          context.fillStyle = '#ca8a04';
-          context.fillRect(rx, ry + Math.floor(s * 0.45), s, 5);
-          context.fillStyle = '#f1f5f9';
-          context.fillRect(rx + 2, ry + Math.floor(s * 0.45) - 1, s - 4, 2);
-        }
-      } else if (type === 'Z') {
-        // Выцветший красный/терракотовый кирпич торца панельки
-        context.fillStyle = '#7c2d12';
-        context.fillRect(rx, ry, s, s);
-
-        // Кирпичная кладка
         var rowH = 7;
-        for (var rowY = 1; rowY < s - 2; rowY += rowH) {
+        for (var rowY = 1; rowY < s - 1; rowY += rowH) {
           var offset = (Math.floor(rowY / rowH) % 2) * 7;
           for (var colX = -offset; colX < s; colX += 14) {
             var bx = Math.max(rx + 1, rx + colX + 1);
             var bw = Math.min(rx + s - 1, rx + colX + 13) - bx;
             if (bw > 1) {
-              context.fillStyle = (colX % 28 === 0) ? '#9a3412' : '#b45309';
+              context.fillStyle = (colX % 28 === 0) ? brickMain : brickAlt;
               context.fillRect(bx, ry + rowY, bw, rowH - 1);
             }
           }
         }
       }
 
-      // Внешняя 16-битная фаска (Bevel) только по внешнему контуру
+      // Внутренняя объёмная фаска (свет сверху/слева, тень снизу/справа) по внешнему контуру
       var b = 3;
+      var topLight = (type === 'J') ? 'rgba(226, 232, 240, 0.42)' : 'rgba(255, 255, 255, 0.24)';
+      var leftLight = (type === 'J') ? 'rgba(226, 232, 240, 0.32)' : 'rgba(255, 255, 255, 0.16)';
+
       if (!nb.top) {
-        context.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        context.fillStyle = topLight;
         context.fillRect(rx, ry, s, b);
-        context.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        context.fillRect(rx, ry, s, 1);
       }
       if (!nb.left) {
-        context.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        context.fillStyle = leftLight;
         context.fillRect(rx, ry, b, s);
       }
       if (!nb.bottom) {
-        context.fillStyle = 'rgba(0, 0, 0, 0.46)';
+        context.fillStyle = 'rgba(0, 0, 0, 0.48)';
         context.fillRect(rx, ry + s - b, s, b);
       }
       if (!nb.right) {
@@ -1817,28 +1766,29 @@
         context.fillRect(rx + s - b, ry, b, s);
       }
 
-      // Внешний контур силуэта
-      context.fillStyle = 'rgba(0, 0, 0, 0.55)';
-      if (!nb.top) context.fillRect(rx, ry, s, 1);
-      if (!nb.left) context.fillRect(rx, ry, 1, s);
-      if (!nb.bottom) context.fillRect(rx, ry + s - 1, s, 1);
-      if (!nb.right) context.fillRect(rx + s - 1, ry, 1, s);
-
-      // Шапка снега на верхних гранях упавших фигур
-      if (isLocked && hasSnowTop) {
-        context.fillStyle = 'rgba(241, 245, 249, 0.94)';
-        context.fillRect(rx + 1, ry, s - 2, 2);
-        context.fillStyle = 'rgba(203, 213, 225, 0.85)';
-        context.fillRect(rx + 3, ry + 2, Math.floor(s * 0.35), 2);
-        context.fillRect(rx + Math.floor(s * 0.56), ry + 2, Math.floor(s * 0.26), 2);
+      // Для J-фигуры (тёмный мокрый бетон) — тонкая белая обводка-фаска для чёткого чтения
+      if (type === 'J') {
+        context.fillStyle = 'rgba(226, 232, 240, 0.55)';
+        if (!nb.top) context.fillRect(rx, ry, s, 1);
+        if (!nb.left) context.fillRect(rx, ry, 1, s);
+        context.fillStyle = 'rgba(226, 232, 240, 0.22)';
+        if (!nb.bottom) context.fillRect(rx, ry + s - 1, s, 1);
+        if (!nb.right) context.fillRect(rx + s - 1, ry, 1, s);
+      } else {
+        context.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        if (!nb.top) context.fillRect(rx, ry, s, 1);
+        if (!nb.left) context.fillRect(rx, ry, 1, s);
+        if (!nb.bottom) context.fillRect(rx, ry + s - 1, s, 1);
+        if (!nb.right) context.fillRect(rx + s - 1, ry, 1, s);
       }
 
-      // Маленькие пиксельные сосульки под нависающими стыками и балконами
-      if (isLocked && hasIciclesBottom) {
-        context.fillStyle = 'rgba(186, 230, 253, 0.78)';
-        context.fillRect(rx + 5, ry + s, 2, 4);
-        context.fillRect(rx + 14, ry + s, 2, 6);
-        context.fillRect(rx + s - 7, ry + s, 2, 3);
+      // Тонкая белая кромка снега по верхнему краю приземлившихся блоков
+      if (isLocked && hasSnowTop) {
+        context.fillStyle = 'rgba(241, 245, 249, 0.92)';
+        context.fillRect(rx + 1, ry, s - 2, 2);
+        context.fillStyle = 'rgba(203, 213, 225, 0.8)';
+        context.fillRect(rx + 3, ry + 2, Math.floor(s * 0.34), 1);
+        context.fillRect(rx + Math.floor(s * 0.58), ry + 2, Math.floor(s * 0.24), 1);
       }
 
       context.restore();
@@ -1848,8 +1798,8 @@
       var rx = x * size;
       var ry = y * size;
       context.save();
-      context.globalAlpha = 0.4;
-      context.fillStyle = color;
+      context.globalAlpha = 0.45;
+      context.fillStyle = (color === '#2B3035') ? '#94A3B8' : color;
       if (!nb.top) context.fillRect(rx, ry, size, 2);
       if (!nb.bottom) context.fillRect(rx, ry + size - 2, size, 2);
       if (!nb.left) context.fillRect(rx, ry, 2, size);
@@ -1882,7 +1832,7 @@
         for (var x = 0; x < mat[y].length; x++) {
           if (mat[y][x]) {
             var nb = getMatrixNeighbors(mat, y, x);
-            drawMaterialBlock(context, x, y, size, type, nb, false, false, false, false);
+            drawMaterialBlock(context, x, y, size, type, nb, false, false, false);
           }
         }
       }
@@ -1893,7 +1843,7 @@
       ctx.clearRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
 
       // Сетка
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
       ctx.lineWidth = 1;
       for (var x = 1; x < COLS; x++) {
         ctx.beginPath();
@@ -1913,15 +1863,15 @@
         var tr = dropTrails[t];
         var tGrad = ctx.createLinearGradient(0, tr.y, 0, tr.y + tr.h);
         tGrad.addColorStop(0, 'transparent');
-        tGrad.addColorStop(1, tr.color);
+        tGrad.addColorStop(1, tr.color === '#2B3035' ? '#94A3B8' : tr.color);
         ctx.save();
-        ctx.globalAlpha = tr.life * 0.25;
+        ctx.globalAlpha = tr.life * 0.22;
         ctx.fillStyle = tGrad;
         ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
         ctx.restore();
       }
 
-      // Уложенные блоки (со снегом сверху и сосульками снизу под нависающими стыками)
+      // Уложенные блоки
       for (var r = 0; r < ROWS; r++) {
         var isFlashing = flashRows.indexOf(r) !== -1;
         for (var c = 0; c < COLS; c++) {
@@ -1934,13 +1884,12 @@
               right: c < COLS - 1 && grid[r][c + 1] && grid[r][c + 1].id === cell.id
             };
             var hasSnowTop = (r === 0 || !grid[r - 1][c]);
-            var hasIciclesBottom = (r < ROWS - 1 && !grid[r + 1][c]);
-            drawMaterialBlock(ctx, c, r, BLOCK, cell.type, nb, true, hasSnowTop, hasIciclesBottom, isFlashing);
+            drawMaterialBlock(ctx, c, r, BLOCK, cell.type, nb, true, hasSnowTop, isFlashing);
           }
         }
       }
 
-      // Тёплый свет от поставленных окон (O-фигур) на соседний холодный бетон
+      // Мягкое тёплое свечение от окон (O-фигур) на соседний бетон
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (var wr = 0; wr < ROWS; wr++) {
@@ -1949,11 +1898,11 @@
           if (wCell && wCell.type === 'O') {
             var wx = wc * BLOCK + BLOCK / 2;
             var wy = wr * BLOCK + BLOCK / 2;
-            var wGlow = ctx.createRadialGradient(wx, wy, 4, wx, wy, BLOCK * 2.1);
-            wGlow.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+            var wGlow = ctx.createRadialGradient(wx, wy, 4, wx, wy, BLOCK * 2.2);
+            wGlow.addColorStop(0, 'rgba(244, 162, 54, 0.24)');
             wGlow.addColorStop(1, 'transparent');
             ctx.fillStyle = wGlow;
-            ctx.fillRect(wx - BLOCK * 2.2, wy - BLOCK * 2.2, BLOCK * 4.4, BLOCK * 4.4);
+            ctx.fillRect(wx - BLOCK * 2.3, wy - BLOCK * 2.3, BLOCK * 4.6, BLOCK * 4.6);
           }
         }
       }
@@ -1979,13 +1928,13 @@
           for (var px = 0; px < current.matrix[py].length; px++) {
             if (current.matrix[py][px] && current.y + py >= 0) {
               var pnb = getMatrixNeighbors(current.matrix, py, px);
-              drawMaterialBlock(ctx, current.x + px, current.y + py, BLOCK, current.type, pnb, false, false, false, false);
+              drawMaterialBlock(ctx, current.x + px, current.y + py, BLOCK, current.type, pnb, false, false, false);
             }
           }
         }
       }
 
-      // Искры и крошка бетона
+      // Пиксельные частицы бетона, снежной пыли и искр
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         ctx.save();

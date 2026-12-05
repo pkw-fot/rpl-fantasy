@@ -12,7 +12,7 @@
     :root {
       --bg-bot: #090a0d;
       --scrim: rgba(9, 10, 14, 0.72);
-      --panel: rgba(14, 16, 22, 0.86);
+      --panel: rgba(14, 16, 22, 0.88);
       --panel-hover: rgba(34, 38, 50, 0.95);
       --border: rgba(255, 255, 255, 0.14);
       --border-strong: rgba(255, 255, 255, 0.24);
@@ -21,7 +21,7 @@
       --accent: #dc2626;
       --accent-soft: rgba(220, 38, 38, 0.24);
       --accent-text: #fca5a5;
-      --board-bg: rgba(7, 8, 12, 0.86);
+      --board-bg: rgba(7, 9, 14, 0.88);
     }
 
     body.theme-vhs {
@@ -36,7 +36,7 @@
       --accent: #ef4444;
       --accent-soft: rgba(239, 68, 68, 0.26);
       --accent-text: #fecaca;
-      --board-bg: rgba(4, 7, 18, 0.88);
+      --board-bg: rgba(4, 7, 18, 0.9);
     }
 
     html, body, div, button, canvas, span, h2, p, svg, img {
@@ -141,7 +141,7 @@
 
     .hud {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       align-items: stretch;
       flex-shrink: 0;
     }
@@ -150,7 +150,7 @@
       flex: 1;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 4px 4px;
+      padding: 4px 2px;
       text-align: center;
       min-width: 0;
     }
@@ -159,13 +159,13 @@
       font-size: 9px;
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--muted);
     }
 
     .stat-value {
       font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       margin-top: 1px;
       color: var(--text);
@@ -173,7 +173,7 @@
     }
 
     .icon-btn {
-      width: 35px;
+      width: 33px;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
@@ -185,8 +185,8 @@
     }
 
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -312,7 +312,7 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle, transparent 30%, rgba(220, 38, 38, 0.75) 100%);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.35) 10%, rgba(245, 158, 11, 0.45) 100%);
       transition: opacity 0.28s ease-out;
       z-index: 4;
     }
@@ -453,10 +453,11 @@
       display: block;
     }
 
+    /* Оверлей старта / паузы / конца */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 8, 12, 0.9);
+      background: rgba(7, 8, 12, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -490,9 +491,105 @@
       line-height: 1.4;
     }
 
+    /* Модалка таблицы рекордов */
+    .lb-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(6, 7, 11, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lb-modal.hidden {
+      display: none;
+    }
+
+    .lb-box {
+      width: 100%;
+      max-width: 340px;
+      background: #12141b;
+      border: 1.5px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .lb-header h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .lb-user {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+
+    .lb-row .lb-rank {
+      color: var(--muted);
+      width: 22px;
+    }
+
+    .lb-row .lb-score {
+      color: #facc15;
+      font-weight: 800;
+    }
+
+    .lb-row .lb-meta {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .lb-empty {
+      text-align: center;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      padding: 16px 0;
+    }
+
     .btn-primary {
       width: 100%;
-      max-width: 170px;
+      max-width: 180px;
       padding: 10px 14px;
       border: 1px solid #ef4444;
       background: var(--accent);
@@ -507,7 +604,7 @@
 
     .btn-secondary {
       width: 100%;
-      max-width: 170px;
+      max-width: 180px;
       padding: 8px 14px;
       border: 1px solid var(--border-strong);
       background: var(--panel);
@@ -518,6 +615,10 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
+    }
+
+    .btn-full {
+      max-width: none;
     }
 
     .btn-primary:active, .btn-secondary:active {
@@ -590,9 +691,19 @@
         <div class="stat-value" id="level">1</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Ряды</div>
+        <div class="stat-label">Этажи</div>
         <div class="stat-value" id="lines">0</div>
       </div>
+      <button class="icon-btn" id="lbBtn" title="Рекорды">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+      </button>
       <button class="icon-btn" id="themeBtn" title="Сменить тему">
         <svg viewBox="0 0 24 24">
           <rect x="2" y="5" width="20" height="14"></rect>
@@ -640,7 +751,7 @@
           <h2 id="overlayTitle">СЛОВО ПАЦАНА</h2>
           <p id="overlayText">1989. Казань.</p>
           <button class="btn-primary" id="startBtn">Начать</button>
-          <button class="btn-secondary hidden" id="sendBtn">Отправить счёт</button>
+          <button class="btn-secondary hidden" id="sendBtn">Отправить в /top</button>
         </div>
       </div>
 
@@ -685,6 +796,28 @@
     </div>
   </div>
 
+  <!-- Модалка таблицы рекордов -->
+  <div class="lb-modal hidden" id="lbModal">
+    <div class="lb-box">
+      <div class="lb-header">
+        <h3>Рекорды</h3>
+        <button class="icon-btn" id="lbCloseBtn" title="Закрыть">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lb-user">
+        <span id="lbUserName">Игрок</span>
+        <span id="lbUserBest">Рекорд: 0 ₽</span>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <button class="btn-primary btn-full hidden" id="lbSendBestBtn">Отправить рекорд в /top</button>
+      <button class="btn-secondary btn-full" id="lbBackBtn">Закрыть</button>
+    </div>
+  </div>
+
   <script>
     window.onerror = function (msg, url, line) {
       var box = document.getElementById('errBox');
@@ -695,14 +828,76 @@
     };
 
     var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    var tgUser = null;
     try {
       if (tg) {
         tg.ready();
         tg.expand();
         if (tg.setHeaderColor) tg.setHeaderColor('#090a0d');
         if (tg.setBackgroundColor) tg.setBackgroundColor('#090a0d');
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+          tgUser = tg.initDataUnsafe.user;
+        }
       }
     } catch (e) {}
+
+    var userId = tgUser && tgUser.id ? String(tgUser.id) : 'local';
+    var userDisplayName = tgUser
+      ? (tgUser.username ? '@' + tgUser.username : (tgUser.first_name || 'Игрок'))
+      : 'Локальный игрок';
+
+    var STORAGE_KEY = 'sp_tetris_records_' + userId;
+    var userRecords = [];
+
+    function loadRecords(callback) {
+      try {
+        if (tg && tg.CloudStorage && tg.CloudStorage.getItem) {
+          tg.CloudStorage.getItem(STORAGE_KEY, function (err, val) {
+            if (!err && val) {
+              try { userRecords = JSON.parse(val) || []; } catch (e) { userRecords = []; }
+            } else {
+              try {
+                var loc = localStorage.getItem(STORAGE_KEY);
+                userRecords = loc ? JSON.parse(loc) : [];
+              } catch (e) { userRecords = []; }
+            }
+            if (callback) callback();
+          });
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        userRecords = raw ? JSON.parse(raw) : [];
+      } catch (e) { userRecords = []; }
+      if (callback) callback();
+    }
+
+    function saveRecord(sc, lv, ln) {
+      if (sc <= 0) return;
+      var now = new Date();
+      var dd = (now.getDate() < 10 ? '0' : '') + now.getDate();
+      var mm = (now.getMonth() + 1 < 10 ? '0' : '') + (now.getMonth() + 1);
+      userRecords.push({
+        score: sc,
+        level: lv,
+        lines: ln,
+        date: dd + '.' + mm
+      });
+      userRecords.sort(function (a, b) { return b.score - a.score; });
+      if (userRecords.length > 5) userRecords = userRecords.slice(0, 5);
+
+      var serialized = JSON.stringify(userRecords);
+      try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+      try {
+        if (tg && tg.CloudStorage && tg.CloudStorage.setItem) {
+          tg.CloudStorage.setItem(STORAGE_KEY, serialized);
+        }
+      } catch (e) {}
+    }
+
+    loadRecords();
 
     var haptic = {
       light: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch (e) {} },
@@ -771,6 +966,26 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + (duration || 0.06));
+      } catch (e) {}
+    }
+
+    // Глухой тяжёлый звук оседания бетонных этажей
+    function playFloorSettle() {
+      if (!soundEnabled || !AudioCtx) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(95, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(34, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.18);
       } catch (e) {}
     }
 
@@ -845,15 +1060,15 @@
     setTimeout(resizeBoard, 50);
     setTimeout(resizeBoard, 250);
 
-    // Чёткая цветовая кодировка артефактов для искр, теней и подсветки
+    // Палитра панельного дома (холодный бетон + тёплые окна)
     var COLORS = {
-      I: '#2563eb', // олимпийка Адидас (синяя)
-      O: '#f59e0b', // пачка Marlboro (золотая фольга / красно-белая)
-      T: '#7c3aed', // VHS-кассета (фиолетово-графитовая)
-      S: '#65a30d', // армейский ремень (хаки + латунь)
-      Z: '#dc2626', // спортивная сумка / манжета (алая)
-      J: '#38bdf8', // номер СССР ТАТ (стальной графит)
-      L: '#f97316'  // радиола Электроника (оранжево-медная)
+      O: '#f59e0b', // двустворчатое окно (тёплый янтарный свет)
+      I: '#22d3ee', // стеклоблоки подъезда (холодный бирюзовый)
+      T: '#64748b', // плита с балконом (серо-голубой бетон)
+      L: '#94a3b8', // светлый бетон со стыками и битумом
+      J: '#0d9488', // мелкая зелёно-бирюзовая плитка
+      S: '#475569', // техническая плита с вентрешёткой/трубой
+      Z: '#b45309'  // выцветший терракотовый кирпич
     };
 
     var SHAPES = {
@@ -917,6 +1132,70 @@
     var soundIcon = document.getElementById('soundIcon');
     var themeBtn = document.getElementById('themeBtn');
 
+    // Элементы таблицы рекордов
+    var lbBtn = document.getElementById('lbBtn');
+    var lbModal = document.getElementById('lbModal');
+    var lbCloseBtn = document.getElementById('lbCloseBtn');
+    var lbBackBtn = document.getElementById('lbBackBtn');
+    var lbUserName = document.getElementById('lbUserName');
+    var lbUserBest = document.getElementById('lbUserBest');
+    var lbList = document.getElementById('lbList');
+    var lbSendBestBtn = document.getElementById('lbSendBestBtn');
+    var pausedByLb = false;
+
+    function openLeaderboard() {
+      if (state === 'playing') {
+        togglePause();
+        pausedByLb = true;
+      } else {
+        pausedByLb = false;
+      }
+
+      lbUserName.textContent = userDisplayName;
+      var best = userRecords.length > 0 ? userRecords[0].score : 0;
+      lbUserBest.textContent = 'Рекорд: ' + best + ' ₽';
+
+      lbList.innerHTML = '';
+      if (userRecords.length === 0) {
+        lbList.innerHTML = '<div class="lb-empty">Пока нет записей.<br>Сыграй партию, чтобы зафиксировать рекорд.</div>';
+        lbSendBestBtn.classList.add('hidden');
+      } else {
+        for (var i = 0; i < userRecords.length; i++) {
+          var rec = userRecords[i];
+          var row = document.createElement('div');
+          row.className = 'lb-row';
+          row.innerHTML =
+            '<span class="lb-rank">#' + (i + 1) + '</span>' +
+            '<span class="lb-score">' + rec.score + ' ₽</span>' +
+            '<span class="lb-meta">ур.' + rec.level + ' • ' + rec.lines + ' эт. • ' + rec.date + '</span>';
+          lbList.appendChild(row);
+        }
+        lbSendBestBtn.classList.remove('hidden');
+      }
+
+      lbModal.classList.remove('hidden');
+    }
+
+    function closeLeaderboard() {
+      lbModal.classList.add('hidden');
+      if (pausedByLb && state === 'paused') {
+        pausedByLb = false;
+        togglePause();
+      }
+    }
+
+    lbBtn.addEventListener('click', openLeaderboard);
+    lbCloseBtn.addEventListener('click', closeLeaderboard);
+    lbBackBtn.addEventListener('click', closeLeaderboard);
+
+    lbSendBestBtn.addEventListener('click', function () {
+      if (userRecords.length === 0) return;
+      var topRec = userRecords[0];
+      var payload = JSON.stringify({ score: topRec.score, level: topRec.level, lines: topRec.lines });
+      if (tg) tg.sendData(payload);
+      else alert('Рекорд для /top: ' + payload);
+    });
+
     function showCallout(text) {
       calloutEl.textContent = text;
       calloutEl.style.display = 'block';
@@ -931,26 +1210,25 @@
       void boardWrap.offsetWidth;
       boardWrap.classList.add(isBig ? 'shake-lg' : 'shake-sm');
 
-      if (isBig) {
-        flashOverlay.classList.add('active');
-        setTimeout(function () {
-          flashOverlay.classList.remove('active');
-        }, 85);
-      }
+      flashOverlay.classList.add('active');
+      setTimeout(function () {
+        flashOverlay.classList.remove('active');
+      }, isBig ? 140 : 85);
     }
 
     function spawnRowParticles(rowIdx) {
       for (var c = 0; c < COLS; c++) {
         var cell = grid[rowIdx] && grid[rowIdx][c];
-        var col = cell ? COLORS[cell.type] : '#ffffff';
+        // Крошка бетона + жёлтые искры света
+        var col = cell ? (cell.type === 'O' ? '#fde047' : COLORS[cell.type]) : '#94a3b8';
         for (var k = 0; k < 4; k++) {
           particles.push({
             x: c * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 16,
             y: rowIdx * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 12,
-            vx: (Math.random() - 0.5) * 5.5,
-            vy: -1.5 - Math.random() * 4.5,
+            vx: (Math.random() - 0.5) * 5.2,
+            vy: -1.4 - Math.random() * 4.2,
             size: 3 + Math.floor(Math.random() * 4),
-            color: col,
+            color: k === 0 ? '#fef08a' : col,
             life: 1
           });
         }
@@ -963,7 +1241,7 @@
         var p = particles[i];
         p.x += p.vx * step;
         p.y += p.vy * step;
-        p.vy += 0.22 * step;
+        p.vy += 0.24 * step;
         p.life -= 0.032 * step;
         if (p.life <= 0) particles.splice(i, 1);
       }
@@ -1087,7 +1365,7 @@
           current.matrix = rotated;
           current.x += kicks[i];
           haptic.light();
-          playTone(480, 0.04, 'square', 0.04);
+          playTone(460, 0.04, 'square', 0.035);
           return;
         }
       }
@@ -1098,7 +1376,7 @@
       if (!collides(current, dx, 0)) {
         current.x += dx;
         haptic.light();
-        playTone(260, 0.03, 'square', 0.03);
+        playTone(250, 0.03, 'square', 0.03);
       }
     }
 
@@ -1147,7 +1425,7 @@
 
       score += dropped * 2;
       haptic.medium();
-      playTone(140, 0.08, 'sawtooth', 0.06);
+      playTone(130, 0.08, 'triangle', 0.07);
       lockPiece();
       updateHUD();
     }
@@ -1180,7 +1458,9 @@
         current = null;
         if (fullRows.length >= 3) haptic.heavy();
         else haptic.success();
-        playTone(580 + fullRows.length * 90, 0.14, 'square', 0.07);
+
+        // Вспышка света во всех окнах этажа
+        playTone(540 + fullRows.length * 70, 0.1, 'triangle', 0.06);
 
         for (var f = 0; f < fullRows.length; f++) {
           spawnRowParticles(fullRows[f]);
@@ -1209,9 +1489,11 @@
             grid.unshift(empty);
           }
           flashRows = [];
+          // Глухой тяжёлый звук оседания верхних этажей
+          playFloorSettle();
           updateFrostAndMood();
           spawnNext();
-        }, 120);
+        }, 145);
       } else {
         updateFrostAndMood();
         spawnNext();
@@ -1249,6 +1531,7 @@
       state = 'gameover';
       clearTimeout(vovaHypeTimer);
       setVovaMood('lose', 'Не вывез.');
+      saveRecord(score, level, lines);
       haptic.error();
       triggerImpact(true);
       playTone(110, 0.35, 'sawtooth', 0.08);
@@ -1337,8 +1620,8 @@
       return Math.max(95, 950 * Math.pow(0.86, level - 1));
     }
 
-    // Отрисовка 7 артефактов конца 80-х со сцепкой, фаской и снегом
-    function drawMaterialBlock(context, x, y, size, type, nb, isLocked, hasSnowTop, isFlashing) {
+    // Отрисовка элементов советской панельки
+    function drawMaterialBlock(context, x, y, size, type, nb, isLocked, hasSnowTop, hasIciclesBottom, isFlashing) {
       var rx = x * size;
       var ry = y * size;
       var s = size;
@@ -1346,201 +1629,183 @@
       context.save();
 
       if (isFlashing) {
-        context.fillStyle = '#ffffff';
+        // Вспышка яркого тёплого света люстр при закрытии этажа
+        context.fillStyle = '#fef08a';
         context.fillRect(rx, ry, s, s);
+        context.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        context.fillRect(rx + 3, ry + 3, s - 6, s - 6);
         context.restore();
         return;
       }
 
       var nbCount = (nb.top ? 1 : 0) + (nb.bottom ? 1 : 0) + (nb.left ? 1 : 0) + (nb.right ? 1 : 0);
 
-      if (type === 'I') {
-        // Олимпийка «Адидас»: глянцевый тёмно-синий нейлон + 3 белые лампасы + бегунок молнии
-        context.fillStyle = '#1e3a8a';
-        context.fillRect(rx, ry, s, s);
-        context.fillStyle = 'rgba(56, 189, 248, 0.24)';
-        context.fillRect(rx, ry, s, Math.floor(s * 0.42));
-
-        var isHoriz = nb.left || nb.right || (!nb.top && !nb.bottom);
-        context.fillStyle = 'rgba(241, 245, 249, 0.94)';
-        if (isHoriz) {
-          context.fillRect(rx, ry + Math.floor(s * 0.24), s, 2);
-          context.fillRect(rx, ry + Math.floor(s * 0.47), s, 2);
-          context.fillRect(rx, ry + Math.floor(s * 0.70), s, 2);
-          // Металлический бегунок молнии на правом конце
-          if (!nb.right && nb.left) {
-            context.fillStyle = '#cbd5e1';
-            context.fillRect(rx + s - 7, ry + Math.floor(s * 0.36), 4, 8);
-            context.fillStyle = '#475569';
-            context.fillRect(rx + s - 6, ry + Math.floor(s * 0.43), 2, 4);
-          }
-        } else {
-          context.fillRect(rx + Math.floor(s * 0.24), ry, 2, s);
-          context.fillRect(rx + Math.floor(s * 0.47), ry, 2, s);
-          context.fillRect(rx + Math.floor(s * 0.70), ry, 2, s);
-          // Металлический бегунок молнии на верхнем конце
-          if (!nb.top && nb.bottom) {
-            context.fillStyle = '#cbd5e1';
-            context.fillRect(rx + Math.floor(s * 0.36), ry + 3, 8, 4);
-            context.fillStyle = '#475569';
-            context.fillRect(rx + Math.floor(s * 0.43), ry + 4, 4, 2);
-          }
-        }
-      } else if (type === 'O') {
-        // Пачка сигарет «Marlboro»: золотая фольга сверху + красно-белая геометрия шеврона
-        context.fillStyle = '#f8fafc';
+      if (type === 'O') {
+        // Двустворчатое окно с форточкой, тёплым янтарным светом, тюлем и цветком
+        var wGrad = context.createLinearGradient(rx, ry, rx, ry + s);
+        wGrad.addColorStop(0, '#fde047');
+        wGrad.addColorStop(0.6, '#f59e0b');
+        wGrad.addColorStop(1, '#d97706');
+        context.fillStyle = wGrad;
         context.fillRect(rx, ry, s, s);
 
-        if (!nb.top) {
-          // Верхние 2 блока: золотая фольга + красный шеврон
-          context.fillStyle = '#eab308';
-          context.fillRect(rx, ry, s, 6);
-          context.fillStyle = '#fef08a';
-          context.fillRect(rx + 2, ry + 2, s - 4, 2);
-
-          context.fillStyle = '#dc2626';
-          context.beginPath();
-          if (!nb.left) {
-            context.moveTo(rx, ry + 6);
-            context.lineTo(rx + s, ry + 6);
-            context.lineTo(rx + s, ry + 13);
-            context.lineTo(rx, ry + s - 2);
-          } else {
-            context.moveTo(rx, ry + 6);
-            context.lineTo(rx + s, ry + 6);
-            context.lineTo(rx + s, ry + s - 2);
-            context.lineTo(rx, ry + 13);
-          }
-          context.closePath();
-          context.fill();
-        } else {
-          // Нижние 2 блока: белый корпус + чёрная полоса логотипа + золотая линия
-          context.fillStyle = '#1e293b';
-          context.fillRect(rx + (nb.left ? 0 : 4), ry + Math.floor(s * 0.38), s - (nb.left ? 4 : 4), 4);
-          context.fillStyle = '#ca8a04';
-          context.fillRect(rx + (nb.left ? 0 : 5), ry + Math.floor(s * 0.65), s - (nb.left ? 5 : 5), 2);
+        // Полупрозрачный силуэт тюля сбоку
+        context.fillStyle = 'rgba(255, 251, 235, 0.28)';
+        if (!nb.left) {
+          context.fillRect(rx + 3, ry + 3, 7, s - 6);
         }
+
+        // Горшок с цветком на правом нижнем подоконнике
+        if (nb.top && nb.left) {
+          context.fillStyle = '#78350f';
+          context.fillRect(rx + s - 13, ry + s - 10, 8, 6);
+          context.fillStyle = '#166534';
+          context.fillRect(rx + s - 12, ry + s - 15, 6, 5);
+          context.fillRect(rx + s - 14, ry + s - 13, 3, 3);
+        }
+
+        // Форточка в правом верхнем углу окна
+        if (!nb.top && nb.left) {
+          context.fillStyle = '#451a03';
+          context.fillRect(rx, ry + Math.floor(s * 0.55), s, 2);
+        }
+
+        // Деревянная рама-крестовина по внутренним швам 2x2
+        context.fillStyle = '#451a03';
+        if (nb.right) context.fillRect(rx + s - 2, ry, 2, s);
+        if (nb.left) context.fillRect(rx, ry, 2, s);
+        if (nb.bottom) context.fillRect(rx, ry + s - 2, s, 2);
+        if (nb.top) context.fillRect(rx, ry, s, 2);
+      } else if (type === 'I') {
+        // Подъездные стеклоблоки (холодный бирюзовый люминесцентный свет)
+        context.fillStyle = '#155e75';
+        context.fillRect(rx, ry, s, s);
+
+        // Сетка 2x2 матовых стеклоблоков внутри клетки
+        var half = Math.floor(s / 2);
+        for (var gy = 0; gy < 2; gy++) {
+          for (var gx = 0; gx < 2; gx++) {
+            var bx = rx + gx * half + 2;
+            var by = ry + gy * half + 2;
+            var bs = half - 3;
+            context.fillStyle = '#22d3ee';
+            context.globalAlpha = 0.35;
+            context.fillRect(bx, by, bs, bs);
+            context.globalAlpha = 0.65;
+            context.fillStyle = '#a5f3fc';
+            context.fillRect(bx + 1, by + 1, bs - 3, 2);
+          }
+        }
+        context.globalAlpha = 1;
+
+        // Металлическая рама
+        context.fillStyle = '#083344';
+        context.fillRect(rx + half - 1, ry, 2, s);
+        context.fillRect(rx, ry + half - 1, s, 2);
       } else if (type === 'T') {
-        // Видеокассета VHS: матовый чёрно-фиолетовый пластик + наклейка + окошки с коричневой лентой
-        context.fillStyle = '#3b0764';
+        // Серо-голубая бетонная плита + выступ балкона с ржавыми перилами на центре
+        context.fillStyle = '#475569';
         context.fillRect(rx, ry, s, s);
 
-        // Рёбра жёсткости
-        context.fillStyle = 'rgba(0, 0, 0, 0.35)';
-        for (var rib = 3; rib < s; rib += 5) {
-          context.fillRect(rx, ry + rib, s, 1);
-        }
+        // Текстура бетона
+        context.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        context.fillRect(rx + 4, ry + 5, 4, 2);
+        context.fillRect(rx + s - 9, ry + s - 7, 5, 2);
 
         if (nbCount >= 3) {
-          // Центральный блок: белая наклейка с потёртой надписью синей пастой
-          context.fillStyle = '#e2e8f0';
-          context.fillRect(rx + 4, ry + 5, s - 8, s - 10);
-          context.fillStyle = '#1d4ed8';
-          context.fillRect(rx + 7, ry + Math.floor(s * 0.40), s - 14, 2);
-          context.fillRect(rx + 7, ry + Math.floor(s * 0.56), s - 17, 2);
-        } else {
-          // Окошко с коричневой магнитной лентой и белой катушкой
-          context.fillStyle = '#090a0d';
-          context.fillRect(rx + 5, ry + 5, s - 10, s - 10);
-          context.fillStyle = '#78350f';
-          context.fillRect(rx + 7, ry + 7, s - 14, s - 14);
-          context.fillStyle = '#e2e8f0';
-          context.fillRect(rx + Math.floor(s / 2) - 2, ry + Math.floor(s / 2) - 2, 4, 4);
+          // Центральная клетка: балконная плита и ржавые перила
+          context.fillStyle = '#1e293b';
+          context.fillRect(rx + 2, ry + 6, s - 4, s - 10);
+          // Ржавые вертикальные прутья перил
+          context.fillStyle = '#9a3412';
+          context.fillRect(rx + 2, ry + 8, s - 4, 2);
+          for (var px = 5; px < s - 3; px += 5) {
+            context.fillRect(rx + px, ry + 8, 2, s - 12);
+          }
+          // Бетонное основание балкона
+          context.fillStyle = '#94a3b8';
+          context.fillRect(rx + 1, ry + s - 6, s - 2, 4);
         }
       } else if (type === 'L') {
-        // Радиола / плеер «Электроника»: оранжево-медный корпус, решётка динамика, тумблер, индикатор
-        context.fillStyle = '#c2410c';
+        // Светло-серый бетон с тёмными резиновыми стыками и каплями битума
+        context.fillStyle = '#64748b';
+        context.fillRect(rx, ry, s, s);
+
+        // Выбеленный оттенок плиты
+        context.fillStyle = 'rgba(226, 232, 240, 0.2)';
+        context.fillRect(rx + 2, ry + 2, s - 4, s - 4);
+
+        // Тёмный резиновый шов стыка и капли битума
+        context.fillStyle = '#0f172a';
+        context.fillRect(rx, ry + Math.floor(s * 0.5), s, 2);
+        context.fillRect(rx + 7, ry + Math.floor(s * 0.5), 2, 5);
+        context.fillRect(rx + s - 10, ry + Math.floor(s * 0.5), 2, 7);
+      } else if (type === 'J') {
+        // Советская мелкая квадратная фасадная плитка (зелёно-бирюзовая) с бликом
+        context.fillStyle = '#115e59';
+        context.fillRect(rx, ry, s, s);
+
+        var tSize = 7;
+        for (var ty = 1; ty < s - 2; ty += tSize) {
+          for (var tx = 1; tx < s - 2; tx += tSize) {
+            context.fillStyle = ((tx + ty) % 2 === 0) ? '#0d9488' : '#0f766e';
+            context.fillRect(rx + tx, ry + ty, tSize - 1, tSize - 1);
+          }
+        }
+        // Глянцевый диагональный блик на плитке
+        context.fillStyle = 'rgba(204, 251, 241, 0.25)';
+        context.fillRect(rx + 3, ry + 3, 8, 2);
+        context.fillRect(rx + 3, ry + 5, 4, 2);
+      } else if (type === 'S') {
+        // Техническая бетонная плита с металлической вентрешёткой и газовой трубой
+        context.fillStyle = '#334155';
         context.fillRect(rx, ry, s, s);
 
         if (nbCount >= 2) {
-          // Решётка динамика в мелкую чёрную точку
-          context.fillStyle = '#1c1917';
-          for (var dy = 5; dy < s - 4; dy += 5) {
-            for (var dx = 5; dx < s - 4; dx += 5) {
-              context.fillRect(rx + dx, ry + dy, 2, 2);
-            }
+          // Металлическая вентиляционная решётка
+          context.fillStyle = '#0f172a';
+          context.fillRect(rx + 5, ry + 5, s - 10, s - 10);
+          context.fillStyle = '#94a3b8';
+          for (var vy = 7; vy < s - 6; vy += 4) {
+            context.fillRect(rx + 7, ry + vy, s - 14, 2);
           }
         } else {
-          // Панель с тёмной вставкой, тумблером и оранжевым индикатором
-          context.fillStyle = '#1c1917';
-          context.fillRect(rx + 4, ry + 5, s - 8, s - 10);
-          context.fillStyle = '#fb923c';
-          context.fillRect(rx + 7, ry + 9, 6, 3);
-          context.fillStyle = '#cbd5e1';
-          context.fillRect(rx + s - 11, ry + s - 12, 4, 5);
-        }
-      } else if (type === 'J') {
-        // Номерной знак СССР (ТАТ): тёмный графитово-синий металл, белая рамка, заклёпки, цифры
-        context.fillStyle = '#1e293b';
-        context.fillRect(rx, ry, s, s);
-
-        // Внутренняя белая штампованная рамка вдоль внешних краёв
-        context.fillStyle = '#e2e8f0';
-        if (!nb.top) context.fillRect(rx + 2, ry + 3, s - 4, 2);
-        if (!nb.bottom) context.fillRect(rx + 2, ry + s - 5, s - 4, 2);
-        if (!nb.left) context.fillRect(rx + 3, ry + 2, 2, s - 4);
-        if (!nb.right) context.fillRect(rx + s - 5, ry + 2, 2, s - 4);
-
-        // Заклёпки по внешним углам
-        context.fillStyle = '#94a3b8';
-        if (!nb.top && !nb.left) context.fillRect(rx + 6, ry + 6, 2, 2);
-        if (!nb.top && !nb.right) context.fillRect(rx + s - 8, ry + 6, 2, 2);
-
-        // Рельефные белые пиксельные символы (ТАТ / 89)
-        context.fillStyle = '#f8fafc';
-        context.fillRect(rx + 9, ry + 10, 12, 3);
-        context.fillRect(rx + 13, ry + 13, 4, 8);
-      } else if (type === 'Z') {
-        // Спортивная сумка / алая манжета: плотная красная ткань в крупный рубчик + белая полоса по центру
-        context.fillStyle = '#b91c1c';
-        context.fillRect(rx, ry, s, s);
-
-        // Крупный трикотажный рубчик
-        context.fillStyle = 'rgba(0, 0, 0, 0.24)';
-        for (var z = 3; z < s; z += 4) {
-          context.fillRect(rx + z, ry, 1, s);
-        }
-
-        // Контрастная белая полоса по центру
-        context.fillStyle = 'rgba(248, 250, 252, 0.9)';
-        context.fillRect(rx, ry + Math.floor(s * 0.44), s, 4);
-      } else if (type === 'S') {
-        // Советский армейский ремень: оливково-зелёный брезент + золотая латунная бляха посередине
-        context.fillStyle = '#4d7c0f';
-        context.fillRect(rx, ry, s, s);
-
-        // Плетение брезента и прострочка
-        context.fillStyle = 'rgba(0, 0, 0, 0.22)';
-        for (var sy = 4; sy < s; sy += 6) {
-          context.fillRect(rx, ry + sy, s, 1);
-        }
-
-        if (nbCount >= 2) {
-          // Золотая латунная бляха со звездой/бликом
+          // Газовая труба вдоль стены с тонкой полоской снега сверху
           context.fillStyle = '#ca8a04';
-          context.fillRect(rx + 4, ry + 4, s - 8, s - 8);
-          context.fillStyle = '#fde047';
-          context.fillRect(rx + 6, ry + 6, s - 12, 3);
-          context.fillStyle = '#92400e';
-          context.fillRect(rx + Math.floor(s / 2) - 3, ry + Math.floor(s / 2) - 2, 6, 5);
-        } else {
-          // Люверс/дырка ремня
-          context.fillStyle = '#1a2e05';
-          context.fillRect(rx + Math.floor(s / 2) - 2, ry + Math.floor(s / 2) - 2, 4, 4);
+          context.fillRect(rx, ry + Math.floor(s * 0.45), s, 5);
+          context.fillStyle = '#f1f5f9';
+          context.fillRect(rx + 2, ry + Math.floor(s * 0.45) - 1, s - 4, 2);
+        }
+      } else if (type === 'Z') {
+        // Выцветший красный/терракотовый кирпич торца панельки
+        context.fillStyle = '#7c2d12';
+        context.fillRect(rx, ry, s, s);
+
+        // Кирпичная кладка
+        var rowH = 7;
+        for (var rowY = 1; rowY < s - 2; rowY += rowH) {
+          var offset = (Math.floor(rowY / rowH) % 2) * 7;
+          for (var colX = -offset; colX < s; colX += 14) {
+            var bx = Math.max(rx + 1, rx + colX + 1);
+            var bw = Math.min(rx + s - 1, rx + colX + 13) - bx;
+            if (bw > 1) {
+              context.fillStyle = (colX % 28 === 0) ? '#9a3412' : '#b45309';
+              context.fillRect(bx, ry + rowY, bw, rowH - 1);
+            }
+          }
         }
       }
 
-      // Внешняя 16-битная фаска (Bevel) только по внешнему контуру фигуры
+      // Внешняя 16-битная фаска (Bevel) только по внешнему контуру
       var b = 3;
       if (!nb.top) {
-        context.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        context.fillStyle = 'rgba(255, 255, 255, 0.28)';
         context.fillRect(rx, ry, s, b);
-        // Единый свет уличного фонаря сверху
-        context.fillStyle = 'rgba(255, 255, 255, 0.62)';
+        context.fillStyle = 'rgba(255, 255, 255, 0.55)';
         context.fillRect(rx, ry, s, 1);
       }
       if (!nb.left) {
-        context.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        context.fillStyle = 'rgba(255, 255, 255, 0.18)';
         context.fillRect(rx, ry, b, s);
       }
       if (!nb.bottom) {
@@ -1559,13 +1824,21 @@
       if (!nb.bottom) context.fillRect(rx, ry + s - 1, s, 1);
       if (!nb.right) context.fillRect(rx + s - 1, ry, 1, s);
 
-      // Пиксельная шапка снега на верхних гранях упавших фигур
+      // Шапка снега на верхних гранях упавших фигур
       if (isLocked && hasSnowTop) {
-        context.fillStyle = 'rgba(241, 245, 249, 0.92)';
+        context.fillStyle = 'rgba(241, 245, 249, 0.94)';
         context.fillRect(rx + 1, ry, s - 2, 2);
         context.fillStyle = 'rgba(203, 213, 225, 0.85)';
         context.fillRect(rx + 3, ry + 2, Math.floor(s * 0.35), 2);
-        context.fillRect(rx + Math.floor(s * 0.55), ry + 2, Math.floor(s * 0.28), 2);
+        context.fillRect(rx + Math.floor(s * 0.56), ry + 2, Math.floor(s * 0.26), 2);
+      }
+
+      // Маленькие пиксельные сосульки под нависающими стыками и балконами
+      if (isLocked && hasIciclesBottom) {
+        context.fillStyle = 'rgba(186, 230, 253, 0.78)';
+        context.fillRect(rx + 5, ry + s, 2, 4);
+        context.fillRect(rx + 14, ry + s, 2, 6);
+        context.fillRect(rx + s - 7, ry + s, 2, 3);
       }
 
       context.restore();
@@ -1609,7 +1882,7 @@
         for (var x = 0; x < mat[y].length; x++) {
           if (mat[y][x]) {
             var nb = getMatrixNeighbors(mat, y, x);
-            drawMaterialBlock(context, x, y, size, type, nb, false, false, false);
+            drawMaterialBlock(context, x, y, size, type, nb, false, false, false, false);
           }
         }
       }
@@ -1619,16 +1892,7 @@
     function drawBoard() {
       ctx.clearRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
 
-      if (current && state === 'playing') {
-        var cx = (current.x + current.matrix[0].length / 2) * BLOCK;
-        var cy = (current.y + current.matrix.length / 2) * BLOCK;
-        var grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 120);
-        grad.addColorStop(0, COLORS[current.type] + '22');
-        grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
-      }
-
+      // Сетка
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
       ctx.lineWidth = 1;
       for (var x = 1; x < COLS; x++) {
@@ -1644,6 +1908,7 @@
         ctx.stroke();
       }
 
+      // Шлейфы Hard Drop
       for (var t = 0; t < dropTrails.length; t++) {
         var tr = dropTrails[t];
         var tGrad = ctx.createLinearGradient(0, tr.y, 0, tr.y + tr.h);
@@ -1656,6 +1921,7 @@
         ctx.restore();
       }
 
+      // Уложенные блоки (со снегом сверху и сосульками снизу под нависающими стыками)
       for (var r = 0; r < ROWS; r++) {
         var isFlashing = flashRows.indexOf(r) !== -1;
         for (var c = 0; c < COLS; c++) {
@@ -1668,11 +1934,32 @@
               right: c < COLS - 1 && grid[r][c + 1] && grid[r][c + 1].id === cell.id
             };
             var hasSnowTop = (r === 0 || !grid[r - 1][c]);
-            drawMaterialBlock(ctx, c, r, BLOCK, cell.type, nb, true, hasSnowTop, isFlashing);
+            var hasIciclesBottom = (r < ROWS - 1 && !grid[r + 1][c]);
+            drawMaterialBlock(ctx, c, r, BLOCK, cell.type, nb, true, hasSnowTop, hasIciclesBottom, isFlashing);
           }
         }
       }
 
+      // Тёплый свет от поставленных окон (O-фигур) на соседний холодный бетон
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (var wr = 0; wr < ROWS; wr++) {
+        for (var wc = 0; wc < COLS; wc++) {
+          var wCell = grid[wr] && grid[wr][wc];
+          if (wCell && wCell.type === 'O') {
+            var wx = wc * BLOCK + BLOCK / 2;
+            var wy = wr * BLOCK + BLOCK / 2;
+            var wGlow = ctx.createRadialGradient(wx, wy, 4, wx, wy, BLOCK * 2.1);
+            wGlow.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+            wGlow.addColorStop(1, 'transparent');
+            ctx.fillStyle = wGlow;
+            ctx.fillRect(wx - BLOCK * 2.2, wy - BLOCK * 2.2, BLOCK * 4.4, BLOCK * 4.4);
+          }
+        }
+      }
+      ctx.restore();
+
+      // Активная фигура и её тень
       if (current && flashRows.length === 0) {
         var ghostY = current.y;
         while (!collides(current, 0, ghostY - current.y + 1)) {
@@ -1692,12 +1979,13 @@
           for (var px = 0; px < current.matrix[py].length; px++) {
             if (current.matrix[py][px] && current.y + py >= 0) {
               var pnb = getMatrixNeighbors(current.matrix, py, px);
-              drawMaterialBlock(ctx, current.x + px, current.y + py, BLOCK, current.type, pnb, false, false, false);
+              drawMaterialBlock(ctx, current.x + px, current.y + py, BLOCK, current.type, pnb, false, false, false, false);
             }
           }
         }
       }
 
+      // Искры и крошка бетона
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         ctx.save();
@@ -1837,7 +2125,10 @@
     }, { passive: true });
 
     window.addEventListener('keydown', function (e) {
-      if (e.code === 'KeyP' || e.code === 'Escape') return togglePause();
+      if (e.code === 'KeyP' || e.code === 'Escape') {
+        if (!lbModal.classList.contains('hidden')) return closeLeaderboard();
+        return togglePause();
+      }
       if (state !== 'playing') return;
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') movePiece(-1);
       else if (e.code === 'ArrowRight' || e.code === 'KeyD') movePiece(1);

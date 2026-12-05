@@ -58,7 +58,6 @@
       touch-action: none;
     }
 
-    /* Пиксельный фон зимнего двора */
     .bg-layer {
       position: fixed;
       top: 0;
@@ -85,7 +84,6 @@
         linear-gradient(180deg, var(--scrim) 0%, rgba(7, 8, 12, 0.88) 100%);
     }
 
-    /* Снег ПОВЕРХ всего интерфейса */
     #snowCanvas {
       position: fixed;
       top: 0;
@@ -96,7 +94,6 @@
       z-index: 40;
     }
 
-    /* Киношный VHS-фильтр */
     .crt-overlay {
       position: fixed;
       top: 0;
@@ -142,7 +139,6 @@
       z-index: 60;
     }
 
-    /* Верхняя панель статистики */
     .hud {
       display: flex;
       gap: 5px;
@@ -203,7 +199,6 @@
       transform: translateY(1px);
     }
 
-    /* Статус и шкала общака */
     .rank-wrap {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -247,7 +242,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Центральная игровая зона */
     .stage {
       flex: 1;
       min-height: 180px;
@@ -301,7 +295,6 @@
       display: block;
     }
 
-    /* Иней при заполнении стакана */
     .frost-overlay {
       position: absolute;
       inset: 0;
@@ -314,7 +307,6 @@
       z-index: 3;
     }
 
-    /* Красная вспышка при комбо */
     .flash-overlay {
       position: absolute;
       inset: 0;
@@ -330,7 +322,6 @@
       transition: none;
     }
 
-    /* VHS-таймер сверху поля */
     .vhs-hud {
       position: absolute;
       top: 6px;
@@ -363,7 +354,6 @@
       50% { opacity: 0.15; }
     }
 
-    /* Всплывающая цитата */
     .callout {
       position: absolute;
       left: 50%;
@@ -373,10 +363,10 @@
       border: 1px solid var(--accent);
       border-left: 4px solid var(--accent);
       color: #ffffff;
-      padding: 7px 14px;
-      font-size: 13px;
+      padding: 6px 14px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       white-space: nowrap;
       pointer-events: none;
@@ -385,7 +375,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
     }
 
-    /* Правая колонка: Вова Адидас + Следующая фигура */
     .side-col {
       width: 92px;
       display: flex;
@@ -394,7 +383,6 @@
       flex-shrink: 0;
     }
 
-    /* Карточка Вовы Адидаса */
     .vova-card {
       background: var(--panel);
       border: 1.5px solid var(--border-strong);
@@ -436,8 +424,8 @@
       border-top: 1px solid var(--border);
       padding: 5px 4px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 9px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 600;
       color: var(--text);
       text-align: center;
       line-height: 1.25;
@@ -447,39 +435,24 @@
       justify-content: center;
     }
 
-    /* Карточка следующей фигуры */
     .next-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      padding: 6px 4px 0;
+      border-top: 3px solid var(--border-strong);
+      padding: 6px 4px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       transition: border-top-color 0.2s ease;
     }
 
     .next-card canvas {
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       display: block;
     }
 
-    .char-tag {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border-top: 1px solid var(--border);
-      padding: 4px 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-align: center;
-    }
-
-    /* Оверлей старта / паузы / конца */
     .overlay {
       position: absolute;
       inset: 0;
@@ -556,7 +529,6 @@
       display: none !important;
     }
 
-    /* Нижняя панель управления */
     .controls {
       display: flex;
       gap: 6px;
@@ -636,7 +608,7 @@
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
       </button>
-      <button class="icon-btn" id="pauseBtn" title="Перекур">
+      <button class="icon-btn" id="pauseBtn" title="Пауза">
         <svg id="pauseIcon" viewBox="0 0 24 24">
           <rect x="6" y="4" width="4" height="16"></rect>
           <rect x="14" y="4" width="4" height="16"></rect>
@@ -663,27 +635,26 @@
           <span><i class="rec-dot"></i>REC 1989</span>
           <span id="vhsTimer">00:00</span>
         </div>
-        <div class="callout" id="callout">Слово пацана!</div>
+        <div class="callout" id="callout"></div>
         <div class="overlay" id="overlay">
           <h2 id="overlayTitle">СЛОВО ПАЦАНА</h2>
-          <p id="overlayText">Выбирай: остаться чушпаном<br>или пришиться к улице.</p>
-          <button class="btn-primary" id="startBtn">Пришиться</button>
-          <button class="btn-secondary hidden" id="sendBtn">Скинуть рекорд</button>
+          <p id="overlayText">1989. Казань.</p>
+          <button class="btn-primary" id="startBtn">Начать</button>
+          <button class="btn-secondary hidden" id="sendBtn">Отправить счёт</button>
         </div>
       </div>
 
       <div class="side-col">
         <div class="vova-card" id="vovaCard">
           <div class="vova-frame">
-            <img id="vovaImg" src="vova_idle.jpg" alt="Вова Адидас" />
+            <img id="vovaImg" src="vova_idle.jpg" alt="Вова" />
           </div>
-          <div class="vova-speech" id="vovaSpeech">Ну давай, показывай</div>
+          <div class="vova-speech" id="vovaSpeech">Смотрим.</div>
         </div>
 
         <div class="next-card" id="nextCard">
           <span class="stat-label">Дальше</span>
-          <canvas id="nextCanvas" width="120" height="120"></canvas>
-          <div class="char-tag" id="nextChar">—</div>
+          <canvas id="nextCanvas" width="128" height="128"></canvas>
         </div>
       </div>
     </div>
@@ -741,7 +712,6 @@
       error: function () { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); } catch (e) {} }
     };
 
-    // Предзагрузка всех эмоций Вовы Адидаса
     var VOVA_SPRITES = {
       idle: 'vova_idle.jpg',
       hype: 'vova_hype.jpg',
@@ -770,13 +740,13 @@
 
     function triggerVovaHype(text) {
       clearTimeout(vovaHypeTimer);
-      setVovaMood('hype', text || 'Красава, ровно!');
+      setVovaMood('hype', text || 'Ровно.');
       vovaHypeTimer = setTimeout(function () {
         if (state === 'playing') {
-          if (isDanger) setVovaMood('stress', 'Ща отшьют, соберись!');
-          else setVovaMood('idle', 'Держи строй');
+          if (isDanger) setVovaMood('stress', 'Поджимает.');
+          else setVovaMood('idle', 'Нормально.');
         }
-      }, 1500);
+      }, 1400);
     }
 
     var soundEnabled = true;
@@ -804,7 +774,7 @@
       } catch (e) {}
     }
 
-    // 2-слойный пиксельный снегопад (параллакс) поверх всего интерфейса
+    // 2-слойный пиксельный снегопад
     var snowCanvas = document.getElementById('snowCanvas');
     var snowCtx = snowCanvas.getContext('2d');
     var flakes = [];
@@ -843,7 +813,6 @@
       }
     }
 
-    // Игровое поле
     var COLS = 10;
     var ROWS = 20;
     var BLOCK = 30;
@@ -876,24 +845,15 @@
     setTimeout(resizeBoard, 50);
     setTimeout(resizeBoard, 250);
 
-    var CHAR_NAMES = {
-      I: 'Адидас',
-      O: 'Зима',
-      T: 'Марат',
-      S: 'Пальто',
-      Z: 'Кощей',
-      J: 'Турбо',
-      L: 'Ералаш'
-    };
-
+    // Чёткая цветовая кодировка материалов
     var COLORS = {
-      I: '#38bdf8',
-      O: '#facc15',
-      T: '#a855f7',
-      S: '#22c55e',
-      Z: '#ef4444',
-      J: '#3b82f6',
-      L: '#f97316'
+      I: '#1d4ed8', // олимпийка (тёмно-синий глянцевый нейлон)
+      O: '#f59e0b', // окно панельки (тёплый жёлто-оранжевый свет)
+      T: '#6d28d9', // VHS-кассета (тёмно-фиолетовый пластик)
+      S: '#16a34a', // шапка-петушок (зелёная вязка)
+      Z: '#dc2626', // советский кожзам (красный)
+      J: '#0891b2', // подъездный кафель (сине-зелёный)
+      L: '#ea580c'  // советский кирпич (рыжий)
     };
 
     var SHAPES = {
@@ -908,31 +868,21 @@
 
     var RANKS = ['Чушпан', 'Скорлупа', 'Пришитый', 'Старший', 'Авторитет', 'Смотрящий'];
 
-    var LINE_QUOTES = {
-      1: ['Слово пацана!', 'За улицу!', 'Нормально, Пальто!'],
-      2: ['Пацаны не извиняются!', 'Красава, Марат!', 'Отвечаю!'],
-      3: ['Адидас одобряет!', 'Турбо и Зима в деле!', 'Мощно!'],
-      4: ['КОЩЕЙ В ШОКЕ!', 'УНИВЕРСАМ СИЛА!']
+    // Органичные короткие реплики без кринжа
+    var COMBO_CALLOUTS = {
+      2: ['РОВНО', 'ЧИСТО'],
+      3: ['ПО ДЕЛУ', 'ХОРОШ'],
+      4: ['КРАСИВО', 'МОЩНО']
     };
 
-    var VOVA_HYPE_LINES = [
-      'Красава, ровно!',
-      'Наш человек!',
-      'Универсам сила!',
-      'Вот это по-пацански!'
-    ];
-
-    var GAMEOVER_QUOTES = [
-      'За базар надо отвечать.',
-      'Адидас так не играет.',
-      'Кощей забрал общак.',
-      'Марат, ну ты даёшь...'
-    ];
+    var VOVA_HYPE_LINES = ['Ровно.', 'Чисто.', 'По делу.', 'Хорош.'];
+    var GAMEOVER_QUOTES = ['Не вывез.', 'Бывает.', 'В другой раз.', 'Соберись.'];
 
     var grid = [];
     var bag = [];
     var current = null;
     var nextType = null;
+    var pieceIdCounter = 1;
     var score = 0;
     var level = 1;
     var lines = 0;
@@ -952,7 +902,6 @@
     var rankText = document.getElementById('rankText');
     var obshakLabel = document.getElementById('obshakLabel');
     var obshakFill = document.getElementById('obshakFill');
-    var nextCharEl = document.getElementById('nextChar');
     var nextCard = document.getElementById('nextCard');
     var calloutEl = document.getElementById('callout');
     var frostOverlay = document.getElementById('frostOverlay');
@@ -975,7 +924,7 @@
       clearTimeout(calloutTimer);
       calloutTimer = setTimeout(function () {
         calloutEl.style.display = 'none';
-      }, 950);
+      }, 850);
     }
 
     function triggerImpact(isBig) {
@@ -993,8 +942,8 @@
 
     function spawnRowParticles(rowIdx) {
       for (var c = 0; c < COLS; c++) {
-        var cellType = grid[rowIdx] && grid[rowIdx][c];
-        var col = cellType ? COLORS[cellType] : '#ffffff';
+        var cell = grid[rowIdx] && grid[rowIdx][c];
+        var col = cell ? COLORS[cell.type] : '#ffffff';
         for (var k = 0; k < 4; k++) {
           particles.push({
             x: c * BLOCK + BLOCK / 2 + (Math.random() - 0.5) * 16,
@@ -1043,13 +992,13 @@
         var intensity = Math.min(1, (10 - highestRow) / 7);
         frostOverlay.style.opacity = intensity.toFixed(2);
         if (!wasDanger && state === 'playing') {
-          setVovaMood('stress', 'Ща отшьют, соберись!');
+          setVovaMood('stress', 'Поджимает.');
         }
       } else {
         isDanger = false;
         frostOverlay.style.opacity = '0';
         if (wasDanger && state === 'playing') {
-          setVovaMood('idle', 'Фух, вывез');
+          setVovaMood('idle', 'Вывез.');
         }
       }
     }
@@ -1090,6 +1039,7 @@
     function createPiece(type) {
       var matrix = SHAPES[type].map(function (r) { return r.slice(); });
       return {
+        id: pieceIdCounter++,
         type: type,
         matrix: matrix,
         x: Math.floor((COLS - matrix[0].length) / 2),
@@ -1211,7 +1161,7 @@
             var gy = current.y + y;
             var gx = current.x + x;
             if (gy >= 0 && gy < ROWS && gx >= 0 && gx < COLS) {
-              grid[gy][gx] = current.type;
+              grid[gy][gx] = { type: current.type, id: current.id };
             }
           }
         }
@@ -1238,8 +1188,12 @@
         }
 
         triggerImpact(fullRows.length >= 3);
-        var qList = LINE_QUOTES[Math.min(fullRows.length, 4)];
-        showCallout(qList[Math.floor(Math.random() * qList.length)]);
+
+        // Баннер только на комбо от 2 рядов, чтобы не спамить
+        if (fullRows.length >= 2) {
+          var qList = COMBO_CALLOUTS[Math.min(fullRows.length, 4)];
+          showCallout(qList[Math.floor(Math.random() * qList.length)]);
+        }
         triggerVovaHype(VOVA_HYPE_LINES[Math.floor(Math.random() * VOVA_HYPE_LINES.length)]);
 
         var pts = [0, 100, 300, 500, 800];
@@ -1268,7 +1222,6 @@
 
     function updateNextCard() {
       drawMini(nextCtx, nextType);
-      nextCharEl.textContent = CHAR_NAMES[nextType];
       nextCard.style.borderTopColor = COLORS[nextType];
     }
 
@@ -1297,12 +1250,12 @@
     function gameOver() {
       state = 'gameover';
       clearTimeout(vovaHypeTimer);
-      setVovaMood('lose', 'Всё, приехали...');
+      setVovaMood('lose', 'Не вывез.');
       haptic.error();
       triggerImpact(true);
       playTone(110, 0.35, 'sawtooth', 0.08);
       var quote = GAMEOVER_QUOTES[Math.floor(Math.random() * GAMEOVER_QUOTES.length)];
-      overlayTitle.textContent = 'ОТШИЛИ';
+      overlayTitle.textContent = 'ВСЁ';
       overlayText.innerHTML = quote + '<br><br>Общак: <b>' + score + ' ₽</b> • Уровень: <b>' + level + '</b>';
       startBtn.textContent = 'Ещё раз';
       sendBtn.classList.remove('hidden');
@@ -1313,7 +1266,7 @@
       resizeBoard();
       clearTimeout(vovaHypeTimer);
       isDanger = false;
-      setVovaMood('idle', 'Погнали, не подведи');
+      setVovaMood('idle', 'Поехали.');
 
       grid = createGrid();
       bag = [];
@@ -1348,17 +1301,17 @@
         state = 'paused';
         setPauseIcon(true);
         if (bgMusic) bgMusic.pause();
-        setVovaMood('idle', 'Перекур, ждём');
+        setVovaMood('idle', 'Перекур.');
         overlayTitle.textContent = 'ПЕРЕКУР';
-        overlayText.textContent = 'Марат, не тормози';
-        startBtn.textContent = 'Дальше';
+        overlayText.textContent = 'Пауза.';
+        startBtn.textContent = 'Продолжить';
         sendBtn.classList.add('hidden');
         overlay.classList.remove('hidden');
       } else if (state === 'paused') {
         state = 'playing';
         setPauseIcon(false);
         if (soundEnabled && bgMusic) bgMusic.play().catch(function () {});
-        setVovaMood(isDanger ? 'stress' : 'idle', isDanger ? 'Опасно, давай!' : 'Держи строй');
+        setVovaMood(isDanger ? 'stress' : 'idle', isDanger ? 'Поджимает.' : 'Нормально.');
         overlay.classList.add('hidden');
         lastTime = performance.now();
       }
@@ -1386,60 +1339,221 @@
       return Math.max(95, 950 * Math.pow(0.86, level - 1));
     }
 
-    function drawCell(context, x, y, size, color, alpha, isGhost) {
-      var gap = 1;
-      var rx = x * size + gap;
-      var ry = y * size + gap;
-      var s = size - gap * 2;
+    // Отрисовка цельного блока с материалом, фаской, сцепкой и снежной шапкой
+    function drawMaterialBlock(context, x, y, size, type, nb, isLocked, hasSnowTop, isFlashing) {
+      var rx = x * size;
+      var ry = y * size;
+      var s = size;
 
       context.save();
-      context.globalAlpha = alpha !== undefined ? alpha : 1;
 
-      if (isGhost) {
-        context.strokeStyle = color;
-        context.lineWidth = 1.5;
-        context.strokeRect(rx + 1, ry + 1, s - 2, s - 2);
-      } else {
-        context.fillStyle = color;
+      if (isFlashing) {
+        context.fillStyle = '#ffffff';
+        context.fillRect(rx, ry, s, s);
+        context.restore();
+        return;
+      }
+
+      // 1. Базовая заливка и текстура материала
+      if (type === 'I') {
+        // Олимпийка «Адидас»: тёмно-синий глянцевый нейлон + 3 белые полоски
+        context.fillStyle = '#1e3a8a';
+        context.fillRect(rx, ry, s, s);
+        // Глянцевый отлив нейлона
+        context.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        context.fillRect(rx, ry, s, Math.floor(s * 0.45));
+
+        var isHoriz = nb.left || nb.right || (!nb.top && !nb.bottom);
+        context.fillStyle = 'rgba(241, 245, 249, 0.92)';
+        if (isHoriz) {
+          context.fillRect(rx, ry + Math.floor(s * 0.24), s, 2);
+          context.fillRect(rx, ry + Math.floor(s * 0.47), s, 2);
+          context.fillRect(rx, ry + Math.floor(s * 0.70), s, 2);
+        } else {
+          context.fillRect(rx + Math.floor(s * 0.24), ry, 2, s);
+          context.fillRect(rx + Math.floor(s * 0.47), ry, 2, s);
+          context.fillRect(rx + Math.floor(s * 0.70), ry, 2, s);
+        }
+      } else if (type === 'O') {
+        // Окно панельки: тёплый свет + деревянная крестовина посередине 2x2
+        var winGrad = context.createLinearGradient(rx, ry, rx + s, ry + s);
+        winGrad.addColorStop(0, '#fde047');
+        winGrad.addColorStop(1, '#ea580c');
+        context.fillStyle = winGrad;
         context.fillRect(rx, ry, s, s);
 
-        context.strokeStyle = 'rgba(0, 0, 0, 0.14)';
-        context.lineWidth = 1;
-        context.beginPath();
-        context.moveTo(rx + 3, ry + s - 3);
-        context.lineTo(rx + s - 3, ry + 3);
-        context.moveTo(rx + 3, ry + Math.floor(s / 2));
-        context.lineTo(rx + Math.floor(s / 2), ry + 3);
-        context.moveTo(rx + Math.floor(s / 2), ry + s - 3);
-        context.lineTo(rx + s - 3, ry + Math.floor(s / 2));
-        context.stroke();
-
+        // Тёплый блик стекла
         context.fillStyle = 'rgba(255, 255, 255, 0.28)';
-        context.fillRect(rx, ry, s, 3);
-        context.fillRect(rx, ry, 3, s);
+        context.fillRect(rx + 4, ry + 4, Math.floor(s * 0.35), 3);
 
-        context.fillStyle = 'rgba(0, 0, 0, 0.36)';
-        context.fillRect(rx, ry + s - 3, s, 3);
-        context.fillRect(rx + s - 3, ry, 3, s);
+        // Деревянная рама-крестовина по внутренним швам квадрата
+        context.fillStyle = '#451a03';
+        if (nb.right) context.fillRect(rx + s - 2, ry, 2, s);
+        if (nb.left) context.fillRect(rx, ry, 2, s);
+        if (nb.bottom) context.fillRect(rx, ry + s - 2, s, 2);
+        if (nb.top) context.fillRect(rx, ry, s, 2);
+      } else if (type === 'T') {
+        // VHS-кассета: тёмно-фиолетовый ребристый пластик + наклейка + окошки плёнки
+        context.fillStyle = '#4c1d95';
+        context.fillRect(rx, ry, s, s);
+
+        // Ребристость пластика
+        context.fillStyle = 'rgba(0, 0, 0, 0.25)';
+        for (var rib = 3; rib < s; rib += 5) {
+          context.fillRect(rx, ry + rib, s, 1);
+        }
+
+        var nbCount = (nb.top ? 1 : 0) + (nb.bottom ? 1 : 0) + (nb.left ? 1 : 0) + (nb.right ? 1 : 0);
+        if (nbCount >= 3) {
+          // Центральный блок: белая бумажная наклейка и синяя надпись ручкой
+          context.fillStyle = '#f1f5f9';
+          context.fillRect(rx + 4, ry + 5, s - 8, s - 10);
+          context.fillStyle = '#1d4ed8';
+          context.fillRect(rx + 7, ry + Math.floor(s * 0.42), s - 14, 2);
+          context.fillRect(rx + 7, ry + Math.floor(s * 0.58), s - 18, 2);
+        } else {
+          // Боковые блоки: окошко с катушкой плёнки
+          context.fillStyle = '#0f172a';
+          context.fillRect(rx + 6, ry + 6, s - 12, s - 12);
+          context.fillStyle = '#cbd5e1';
+          context.fillRect(rx + Math.floor(s / 2) - 2, ry + Math.floor(s / 2) - 2, 4, 4);
+        }
+      } else if (type === 'L') {
+        // Советский кирпич: фактурный рыжий с швом и шероховатостью
+        context.fillStyle = '#c2410c';
+        context.fillRect(rx, ry, s, s);
+        // Кирпичный шов посередине
+        context.fillStyle = 'rgba(30, 15, 10, 0.45)';
+        context.fillRect(rx, ry + Math.floor(s / 2), s, 2);
+        context.fillRect(rx + Math.floor(s * 0.48), ry, 2, Math.floor(s / 2));
+        // Шероховатость
+        context.fillStyle = 'rgba(255, 210, 170, 0.18)';
+        context.fillRect(rx + 5, ry + 5, 3, 2);
+        context.fillRect(rx + s - 9, ry + s - 8, 4, 2);
+      } else if (type === 'J') {
+        // Глянцевая сине-зелёная подъездная плитка
+        context.fillStyle = '#0e7490';
+        context.fillRect(rx, ry, s, s);
+        // Диагональный глянцевый блик
+        context.fillStyle = 'rgba(207, 250, 254, 0.25)';
+        context.beginPath();
+        context.moveTo(rx + 3, ry + s - 4);
+        context.lineTo(rx + s - 4, ry + 3);
+        context.lineTo(rx + s - 4, ry + 9);
+        context.lineTo(rx + 9, ry + s - 4);
+        context.closePath();
+        context.fill();
+        // Мелкие потёртости
+        context.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        context.fillRect(rx + 5, ry + 6, 2, 2);
+        context.fillRect(rx + s - 7, ry + s - 6, 3, 2);
+      } else if (type === 'S') {
+        // Вязаный трикотаж «шапки-петушка» в рубчик
+        context.fillStyle = '#15803d';
+        context.fillRect(rx, ry, s, s);
+        for (var k = 2; k < s; k += 4) {
+          context.fillStyle = 'rgba(0, 0, 0, 0.26)';
+          context.fillRect(rx + k, ry, 2, s);
+          context.fillStyle = 'rgba(134, 239, 172, 0.22)';
+          context.fillRect(rx + k + 2, ry + 2, 1, s - 4);
+        }
+      } else if (type === 'Z') {
+        // Плотный советский красный кожзам с заломами
+        context.fillStyle = '#b91c1c';
+        context.fillRect(rx, ry, s, s);
+        // Мягкий блик кожи
+        context.fillStyle = 'rgba(254, 202, 202, 0.22)';
+        context.fillRect(rx + 4, ry + 4, Math.floor(s * 0.55), 3);
+        // Диагональный залом
+        context.strokeStyle = 'rgba(69, 10, 10, 0.45)';
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(rx + 5, ry + s - 6);
+        context.lineTo(rx + s - 6, ry + 6);
+        context.stroke();
       }
+
+      // 2. Внешняя 16-битная фаска (Bevel) только по внешнему контуру фигуры
+      var b = 3;
+      if (!nb.top) {
+        context.fillStyle = 'rgba(255, 255, 255, 0.34)';
+        context.fillRect(rx, ry, s, b);
+        // Единый свет уличного фонаря сверху
+        context.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        context.fillRect(rx, ry, s, 1);
+      }
+      if (!nb.left) {
+        context.fillStyle = 'rgba(255, 255, 255, 0.24)';
+        context.fillRect(rx, ry, b, s);
+      }
+      if (!nb.bottom) {
+        context.fillStyle = 'rgba(0, 0, 0, 0.46)';
+        context.fillRect(rx, ry + s - b, s, b);
+      }
+      if (!nb.right) {
+        context.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        context.fillRect(rx + s - b, ry, b, s);
+      }
+
+      // Тонкий внешний контур (убирает границы внутри фигуры, держит силуэт)
+      context.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      if (!nb.top) context.fillRect(rx, ry, s, 1);
+      if (!nb.left) context.fillRect(rx, ry, 1, s);
+      if (!nb.bottom) context.fillRect(rx, ry + s - 1, s, 1);
+      if (!nb.right) context.fillRect(rx + s - 1, ry, 1, s);
+
+      // 3. Пиксельная шапка снега на верхних гранях уже упавших фигур
+      if (isLocked && hasSnowTop) {
+        context.fillStyle = 'rgba(241, 245, 249, 0.92)';
+        context.fillRect(rx + 1, ry, s - 2, 2);
+        context.fillStyle = 'rgba(203, 213, 225, 0.85)';
+        context.fillRect(rx + 3, ry + 2, Math.floor(s * 0.35), 2);
+        context.fillRect(rx + Math.floor(s * 0.55), ry + 2, Math.floor(s * 0.28), 2);
+      }
+
       context.restore();
     }
 
+    function drawGhostBlock(context, x, y, size, color, nb) {
+      var rx = x * size;
+      var ry = y * size;
+      context.save();
+      context.globalAlpha = 0.4;
+      context.fillStyle = color;
+      if (!nb.top) context.fillRect(rx, ry, size, 2);
+      if (!nb.bottom) context.fillRect(rx, ry + size - 2, size, 2);
+      if (!nb.left) context.fillRect(rx, ry, 2, size);
+      if (!nb.right) context.fillRect(rx + size - 2, ry, 2, size);
+      context.restore();
+    }
+
+    function getMatrixNeighbors(mat, r, c) {
+      return {
+        top: r > 0 && !!mat[r - 1][c],
+        bottom: r < mat.length - 1 && !!mat[r + 1][c],
+        left: c > 0 && !!mat[r][c - 1],
+        right: c < mat[r].length - 1 && !!mat[r][c + 1]
+      };
+    }
+
     function drawMini(context, type) {
-      context.clearRect(0, 0, 120, 120);
+      context.clearRect(0, 0, 128, 128);
       if (!type) return;
       var mat = SHAPES[type];
-      var size = 24;
+      var size = 26;
       var cols = mat[0].length;
       var rows = mat.length;
-      var ox = (120 - cols * size) / 2;
-      var oy = (120 - rows * size) / 2;
+      var ox = Math.floor((128 - cols * size) / 2);
+      var oy = Math.floor((128 - rows * size) / 2);
 
       context.save();
       context.translate(ox, oy);
       for (var y = 0; y < mat.length; y++) {
         for (var x = 0; x < mat[y].length; x++) {
-          if (mat[y][x]) drawCell(context, x, y, size, COLORS[type], 1, false);
+          if (mat[y][x]) {
+            var nb = getMatrixNeighbors(mat, y, x);
+            drawMaterialBlock(context, x, y, size, type, nb, false, false, false);
+          }
         }
       }
       context.restore();
@@ -1452,13 +1566,14 @@
         var cx = (current.x + current.matrix[0].length / 2) * BLOCK;
         var cy = (current.y + current.matrix.length / 2) * BLOCK;
         var grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 120);
-        grad.addColorStop(0, COLORS[current.type] + '24');
+        grad.addColorStop(0, COLORS[current.type] + '22');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, COLS * BLOCK, ROWS * BLOCK);
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      // Сетка
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
       ctx.lineWidth = 1;
       for (var x = 1; x < COLS; x++) {
         ctx.beginPath();
@@ -1473,27 +1588,38 @@
         ctx.stroke();
       }
 
+      // Шлейфы Hard Drop
       for (var t = 0; t < dropTrails.length; t++) {
         var tr = dropTrails[t];
         var tGrad = ctx.createLinearGradient(0, tr.y, 0, tr.y + tr.h);
         tGrad.addColorStop(0, 'transparent');
         tGrad.addColorStop(1, tr.color);
         ctx.save();
-        ctx.globalAlpha = tr.life * 0.26;
+        ctx.globalAlpha = tr.life * 0.25;
         ctx.fillStyle = tGrad;
         ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
         ctx.restore();
       }
 
+      // Уложенные блоки (со сцепкой по id и снежной шапкой сверху)
       for (var r = 0; r < ROWS; r++) {
         var isFlashing = flashRows.indexOf(r) !== -1;
         for (var c = 0; c < COLS; c++) {
-          if (grid[r] && grid[r][c]) {
-            drawCell(ctx, c, r, BLOCK, isFlashing ? '#ffffff' : COLORS[grid[r][c]], 1, false);
+          var cell = grid[r] && grid[r][c];
+          if (cell) {
+            var nb = {
+              top: r > 0 && grid[r - 1][c] && grid[r - 1][c].id === cell.id,
+              bottom: r < ROWS - 1 && grid[r + 1][c] && grid[r + 1][c].id === cell.id,
+              left: c > 0 && grid[r][c - 1] && grid[r][c - 1].id === cell.id,
+              right: c < COLS - 1 && grid[r][c + 1] && grid[r][c + 1].id === cell.id
+            };
+            var hasSnowTop = (r === 0 || !grid[r - 1][c]);
+            drawMaterialBlock(ctx, c, r, BLOCK, cell.type, nb, true, hasSnowTop, isFlashing);
           }
         }
       }
 
+      // Активная фигура и её тень
       if (current && flashRows.length === 0) {
         var ghostY = current.y;
         while (!collides(current, 0, ghostY - current.y + 1)) {
@@ -1503,7 +1629,8 @@
         for (var gy = 0; gy < current.matrix.length; gy++) {
           for (var gx = 0; gx < current.matrix[gy].length; gx++) {
             if (current.matrix[gy][gx] && ghostY + gy >= 0) {
-              drawCell(ctx, current.x + gx, ghostY + gy, BLOCK, COLORS[current.type], 0.35, true);
+              var gnb = getMatrixNeighbors(current.matrix, gy, gx);
+              drawGhostBlock(ctx, current.x + gx, ghostY + gy, BLOCK, COLORS[current.type], gnb);
             }
           }
         }
@@ -1511,12 +1638,14 @@
         for (var py = 0; py < current.matrix.length; py++) {
           for (var px = 0; px < current.matrix[py].length; px++) {
             if (current.matrix[py][px] && current.y + py >= 0) {
-              drawCell(ctx, current.x + px, current.y + py, BLOCK, COLORS[current.type], 1, false);
+              var pnb = getMatrixNeighbors(current.matrix, py, px);
+              drawMaterialBlock(ctx, current.x + px, current.y + py, BLOCK, current.type, pnb, false, false, false);
             }
           }
         }
       }
 
+      // Искры
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         ctx.save();
